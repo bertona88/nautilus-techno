@@ -1,0 +1,44 @@
+partdown 3
+part "Deck" {
+  material "1018 steel"
+  color "#1f5553"
+  made by laser then grind then coat
+  or made by waterjet, material "6061-T6"
+
+  param dia = 436 mm in 430..440 mm "Deck diameter"
+  param thick = 4 mm in 4..4 mm "Steel thickness"
+  param slot_w = 6.4 mm in 6.2..7 mm "Slot width"
+
+  // Ring slots let each pod swing round the sun gear and keep its distance.
+  let arc_slot = formula(r, from_a, to_a, is: stroke([r * cos(from_a), r * sin(from_a)], arc([r * cos(to_a), r * sin(to_a)], center: [0, 0], way: ccw), width: slot_w) + circle(d: slot_w, center: [r * cos(from_a), r * sin(from_a)]) + circle(d: slot_w, center: [r * cos(to_a), r * sin(to_a)]))
+  sketch plan on xy(-thick) {
+    disc = circle(d: dia)
+    middle = circle(d: 59 mm)
+    mouth = circle(d: 68.5 mm, center: [87.91 mm, -107.57 mm])
+    snare_in = arc_slot(66.00 mm, -13.00 deg, 15.00 deg)
+    snare_out = arc_slot(202.78 mm, 1.86 deg, 29.86 deg)
+    hat_in = arc_slot(66.00 mm, 79.00 deg, 104.00 deg)
+    hat_out = arc_slot(164.00 mm, 79.00 deg, 104.00 deg)
+    hang_in = arc_slot(66.00 mm, 215.00 deg, 248.00 deg)
+    hang_out = arc_slot(164.00 mm, 215.00 deg, 248.00 deg)
+    kick = circle(d: 6.4 mm, center: [15.0 mm, -94.8 mm]) + circle(d: 6.4 mm, center: [25.7 mm, -162.0 mm])
+    // Sixteen notches round the rim: one for each sixteenth of the bar, deeper on the beats.
+    notches = spin(circle(d: 5 mm, center: [218 mm, 0]), count: 16) + spin(circle(d: 10 mm, center: [218 mm, 0]), count: 4)
+    marks = turn(notches, 9 deg)
+    outline = disc - middle - mouth - snare_in - snare_out - hat_in - hat_out - hang_in - hang_out - kick - marks
+  }
+  plate = extrude(plan, thick)
+  tower_screws = hole(plate.top, at: ring(center: [0, 0], d: 69 mm, count: 4, start: 45 deg), d: 3.4 mm)
+  column_screws = hole(plate.top, at: [[108.9 mm, 108.9 mm], [-112.5 mm, 134.1 mm], [-183 mm, 13 mm], [133.3 mm, -35.7 mm], [-105.9 mm, -44.9 mm]], d: 5.2 mm, countersink_d: 10 mm)
+  leg_screws = hole(plate.top, at: [[114.1 mm, -169.1 mm], [-103.0 mm, -171.4 mm], [192.3 mm, -55.1 mm], [162.3 mm, 126.8 mm]], d: 6.2 mm, countersink_d: 12 mm)
+  wheel_hole = hole(plate.top, at: [-112.0 mm, 2.0 mm], d: 8.2 mm)
+  tempo_hole = hole(plate.top, at: [-18.8 mm, -195.1 mm], d: 8 mm)
+  stop_hole = hole(plate.top, at: [74.2 mm, -183.6 mm], d: 16.2 mm)
+
+  frame table = place(origin: [0, 0, -122 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame legs = axis(leg_screws, at: plate.bottom)
+  frame wheel_seat = place(plate.top, at: [-112.0 mm, 2.0 mm])
+  frame tempo_seat = place(plate.top, at: [-18.8 mm, -195.1 mm])
+  frame stop_seat = place(plate.top, at: [74.2 mm, -183.6 mm])
+}

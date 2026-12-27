@@ -1,0 +1,15 @@
+partdown 3
+part "Main shaft" {
+  material "1018 steel"
+  color "#aeb4ba"
+  made by turn then drill then thread
+  // It drops in from above: plain 12 mm below, a wide flange that carries the sun gear on felt, and an M12 x 1.5 thread on top for the clutch nut.
+  sketch half on xz { profile = polygon([[0, -35 mm], [6 mm, -35 mm], [6 mm, 11.4 mm], [30 mm, 11.4 mm], [30 mm, 14.5 mm], [10 mm, 14.5 mm], [10 mm, 19.5 mm], [6 mm, 19.5 mm], [6 mm, 35 mm], [0, 35 mm]]) }
+  rod = revolve(half, axis: y)
+  motor_socket = hole(rod.bottom, at: [0, 0], d: 6 mm, depth: 16 mm)
+  frame grub_place = place(origin: [6 mm, 0, -29 mm], z: [1, 0, 0])
+  grub = hole(grub_place, at: [0, 0], thread: "M4", depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame felt = place(origin: [0, 0, 14.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame collar = place(origin: [0, 0, -26.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

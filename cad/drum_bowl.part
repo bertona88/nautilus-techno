@@ -1,0 +1,15 @@
+partdown 3
+part "Hang drum bowl" {
+  material "PETG"
+  color "#efe4cf"
+  made by print(walls: 4, infill: 20)
+  or made by turn, material "Beech" (density: 700 kg/m3)
+  // A shallow round bowl of air under the tongues.
+  sketch half on xz { profile = path([17 mm, 0], line([66 mm, 0]), spline([[76 mm, 4 mm], [81.5 mm, 12 mm], [83 mm, 20 mm]]), line([79.5 mm, 20 mm]), spline([[78 mm, 12 mm], [73 mm, 6.5 mm], [64 mm, 4 mm]]), line([22.8 mm, 4 mm]), line([22.8 mm, 20 mm]), line([17 mm, 20 mm])) }
+  bowl = revolve(half, axis: y)
+  sound_holes = hole(bowl.bottom, at: ring(center: [0, 0], d: 76 mm, count: 8), d: 12 mm)
+  feet = hole(bowl.bottom, at: ring(center: [0, 0], d: 104 mm, count: 4, start: 36 deg), d: 4.4 mm)
+  clamp_screws = hole(bowl.top, at: ring(center: [0, 0], d: 39.8 mm, count: 6, start: 7.5 deg), d: 2.5 mm, depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

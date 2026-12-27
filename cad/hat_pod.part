@@ -1,0 +1,44 @@
+partdown 3
+part "Hat saucer" {
+  material "PETG"
+  color "#efe4cf"
+  made by print(walls: 4, infill: 30)
+  or made by laser then glue, material "Birch plywood" (density: 680 kg/m3)
+
+  // The origin is the middle of the sun gear; the saucer lies along +X.
+  param centre_r = 120 mm in 110..144 mm "Gear distance"
+  param saucer_r = 28.5 mm in 26..52 mm "Saucer radius"
+  param knob_x = 164 mm in 150..200 mm "Clamp knob distance"
+  param knob_y = 0 mm in -60..60 mm "Clamp knob offset"
+  param guide_x = 66 mm in 60..100 mm "Guide bolt distance"
+  param thick = 10 mm in 8..12 mm "Thickness"
+  param stand_x = 120 mm in 100..170 mm "Instrument distance"
+  param stand_y = 72 mm in 0..110 mm "Instrument offset"
+  param stand_r = 12.5 mm in 8..50 mm "Instrument foot radius"
+
+  // One flat piece: guide arm, saucer, knob ear and instrument foot. Pods bump saucers before their gears touch.
+  sketch plan on xy {
+    arm = slot(from: [guide_x, 0], to: [centre_r, 0], width: 20 mm)
+    saucer = circle(r: saucer_r, center: [centre_r, 0])
+    ear = slot(from: [centre_r + 10 mm, 0], to: [knob_x, knob_y], width: 25 mm)
+    bridge = slot(from: [centre_r, 0], to: [stand_x, stand_y], width: 25 mm)
+    foot = circle(r: stand_r, center: [stand_x, stand_y])
+    outline = round(arm + saucer + ear + bridge + foot, 1.5 mm)
+  }
+  plate = extrude(plan, thick)
+  soft_top = fillet(edges(plate.top, plate.sides), 2 mm)
+  // The post slides in this slot to suit a bigger or smaller gear.
+  sketch post_slot_plan on plate.top { gap = slot(from: [centre_r - 9 mm, 0], to: [centre_r + 9 mm, 0], width: 8.4 mm) }
+  post_slot = cut(post_slot_plan)
+  sketch head_slot_plan on plate.bottom { gap = slot(from: [centre_r - 9 mm, 0], to: [centre_r + 9 mm, 0], width: 13.6 mm) }
+  head_slot = cut(head_slot_plan, depth: 5.5 mm)
+  guide = hole(plate.top, at: [guide_x, 0], d: 6.2 mm, countersink_d: 12.5 mm)
+  clamp = hole(plate.top, at: [knob_x, knob_y], d: 6.4 mm)
+
+  stand_thread = hole(plate.top, at: [stand_x, stand_y], thread: "M6")
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post = place(origin: [centre_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame guide_top = place(origin: [guide_x, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_seat = place(origin: [knob_x, knob_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame stand_top = place(origin: [stand_x, stand_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

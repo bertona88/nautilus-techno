@@ -1,0 +1,18 @@
+partdown 3
+part "Drag wheel pinion" {
+  material "PA12"
+  color "#d5653f"
+  made by print(process: "SLS")
+  or made by print(walls: 6, infill: 60), material "PETG"
+  // Sixteen teeth against 96: the wheel turns six times in a bar.
+  sketch neck_plan on xy { outline = circle(d: 26 mm) }
+  neck = extrude(neck_plan, 5 mm)
+  sketch teeth_plan on neck.top { outline = gear(16, module: 2 mm, backlash: 0.25 mm, pressure_angle: 20 deg) }
+  teeth = extrude(teeth_plan, 12 mm)
+  bore = hole(teeth.top, at: [0, 0], d: 16.1 mm)
+  screws = hole(neck.bottom, at: ring(center: [0, 0], d: 21 mm, count: 3), d: 2.5 mm, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wheel = place(origin: [0, 0, -10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_bearing = place(origin: [0, 0, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bearing = place(origin: [0, 0, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

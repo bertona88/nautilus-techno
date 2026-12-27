@@ -1,0 +1,10 @@
+partdown 3
+part "Hammer spring" {
+  bought
+  designation "Compression spring 8 mm x 0.7 mm wire, 3 coils, 20 mm free, about 0.4 N/mm"
+  material "304 stainless"
+  color "#8c949b"
+  param long = 12 mm in 2.4..20 mm "Length as set"
+  coil = tube(along: helix(d: 7 mm, pitch: (long - 0.7 mm) / 3, turns: 3), d: 0.7 mm)
+  frame seat = place(origin: [0, 0, -0.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

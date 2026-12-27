@@ -1,0 +1,14 @@
+partdown 3
+part "Volume screw" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then thread
+  or made by print(walls: 4, infill: 50), material "PLA"
+  // An M5 thumb screw. It presses the cap and spring onto the hammer: more squeeze, louder hit.
+  sketch knob_plan on xy(3 mm) { outline = circle(d: 20 mm) - spin(circle(d: 2.4 mm, center: [10.4 mm, 0]), count: 20) }
+  knob = extrude(knob_plan, 15 mm)
+  sketch stud_plan on xy(-11.5 mm) { outline = circle(d: 4.9 mm) }
+  stud = extrude(stud_plan, 16 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_top = place(origin: [0, 0, -12.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

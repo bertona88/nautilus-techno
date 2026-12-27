@@ -1,0 +1,11 @@
+partdown 3
+part "Brass centre dome" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn
+  or made by print(walls: 4, infill: 40), material "PLA"
+  // It hides the clutch and is the hang's round middle.
+  sketch half on xz { profile = path([0, 0], line([22 mm, 0]), line([22 mm, 1.5 mm]), arc([0, 9 mm], radius: 36 mm, way: ccw)) }
+  dome = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

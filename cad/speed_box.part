@@ -1,0 +1,13 @@
+partdown 3
+part "Motor speed control" {
+  bought
+  designation "12 V DC motor speed controller with knob shaft, 3 A, current limit"
+  material "ABS"
+  color "#3f4448"
+  // rough: outline only; it hangs under the deck behind the tempo knob.
+  sketch plan on xy(-4 mm) { outline = rect(58 mm, 30 mm, center: [0, -2 mm], corner: 4 mm) }
+  box = extrude(plan, 26 mm, down: true)
+  sketch shaft_plan on box.top { shaft = circle(d: 6 mm) }
+  shaft = extrude(shaft_plan, 17 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Ball bearing" {
+  bought
+  designation "Ball bearing {bore:mm} x {outer:mm} x {wide:mm}"
+  material "1018 steel"
+  color "#c3c8cd"
+  param bore = 8 mm in 3..12 mm "Bore"
+  param outer = 22 mm in 10..28 mm "Outside"
+  param wide = 7 mm in 4..14 mm "Width"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore) }
+  rings = extrude(plan, wide)
+  sketch groove_plan on rings.top { groove = circle(d: outer - (outer - bore) * 0.3) - circle(d: bore + (outer - bore) * 0.3) }
+  groove = cut(groove_plan, depth: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, wide], z: [0, 0, 1], x: [1, 0, 0])
+  frame mid2 = place(origin: [0, 0, wide / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

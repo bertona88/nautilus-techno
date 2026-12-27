@@ -1,0 +1,10 @@
+partdown 3
+part "Clamp bolt" {
+  bought
+  designation "M6 x 25 low-head bolt with M6 nut"
+  material "304 stainless"
+  color "#aeb4ba"
+  sketch half on xz { profile = polygon([[0, -17.5 mm], [7.5 mm, -17.5 mm], [7.5 mm, -14 mm], [3 mm, -14 mm], [3 mm, 0.2 mm], [4.9 mm, 0.2 mm], [4.9 mm, 4.8 mm], [3 mm, 4.8 mm], [3 mm, 11 mm], [0, 11 mm]]) }
+  bolt = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

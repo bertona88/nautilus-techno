@@ -1,0 +1,14 @@
+partdown 3
+part "Drum hoop" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then drill
+  or made by print(walls: 5, infill: 60), material "PETG"
+  // Six M3 screws through these ears pull the ring down and tighten the head.
+  sketch half on xz { profile = polygon([[42 mm, 8.6 mm], [45.5 mm, 8.6 mm], [45.5 mm, 0], [46.8 mm, 0], [46.8 mm, 9.6 mm], [42 mm, 9.6 mm]]) }
+  ring = revolve(half, axis: y)
+  sketch ears_plan on xy { ears = spin(circle(d: 8 mm, center: [47.7 mm, 0]), count: 6) - circle(d: 91 mm) }
+  ears = extrude(ears_plan, 3 mm)
+  screws = hole(ears.bottom, at: ring(center: [0, 0], d: 95.4 mm, count: 6), d: 3.2 mm, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

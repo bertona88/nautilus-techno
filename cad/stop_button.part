@@ -1,0 +1,17 @@
+partdown 3
+part "Stop button" {
+  bought
+  designation "Latching emergency stop button, 16 mm panel hole"
+  material "ABS"
+  color "#c8281e"
+  // Slap it and the motor loses power.
+  sketch half on xz { profile = path([0, 24 mm], line([0, 9 mm]), line([9 mm, 9 mm]), line([9 mm, 12 mm]), line([15 mm, 13.5 mm]), line([15 mm, 18 mm]), arc([0, 24 mm], radius: 22 mm, way: ccw)) }
+  cap = revolve(half, axis: y)
+  sketch collar_plan on xy { outline = circle(d: 28 mm) }
+  collar = extrude(collar_plan, 9.5 mm)
+  sketch body_plan on xy { outline = circle(d: 16 mm) }
+  body = extrude(body_plan, 40 mm, down: true)
+  color collar "#e8b92c"
+  color body "#3f4448"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

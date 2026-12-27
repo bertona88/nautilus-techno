@@ -1,0 +1,13 @@
+partdown 3
+part "Snare wires" {
+  bought
+  designation "8 steel snare strands on two clips, 70 mm"
+  material "304 stainless"
+  color "#8c949b"
+  // They lie against the lower head and buzz with every hit.
+  sketch strands_plan on yz(-33 mm) { strands = repeat(circle(d: 1.2 mm), at: row(from: [-14 mm, 0], to: [14 mm, 0], count: 8)) }
+  strands = extrude(strands_plan, 66 mm)
+  sketch clips_plan on xy(-1 mm) { clips = rect(6 mm, 32 mm, center: [-32 mm, 0]) + rect(6 mm, 32 mm, center: [32 mm, 0]) }
+  clips = extrude(clips_plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

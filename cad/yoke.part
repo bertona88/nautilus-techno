@@ -1,0 +1,24 @@
+partdown 3
+part "Hammer yoke" {
+  material "PETG"
+  color "#efe4cf"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // It clamps on the still post, carries the hammer's hinge, and holds the volume screw over the hammer.
+  sketch side_plan on xz(8.5 mm) {
+    outline = polygon([[-22 mm, 0], [10 mm, 0], [10 mm, 19 mm], [15 mm, 23 mm], [29 mm, 23 mm], [29 mm, 33 mm], [-8 mm, 33 mm], [-22 mm, 14 mm]], corner: [3 mm, 3 mm, 4 mm, 4 mm, 5 mm, 5 mm, 12 mm, 8 mm])
+  }
+  body = extrude(side_plan, 17 mm, down: true)
+  post_hole = hole(body.bottom, at: [0, 0], d: 8.2 mm)
+  screw_hole = hole(body.top, at: [21.5 mm, 0], thread: "M5")
+  hinge_hole = hole(body.front, at: [-14 mm, 7 mm], d: 4.1 mm)
+  // A 3 mm pin pushed through here holds the hammer up: mute.
+  mute_hole = hole(body.front, at: [6.5 mm, 3.6 mm], d: 3.3 mm)
+  park_hole = hole(body.front, at: [13.5 mm, 28 mm], d: 3.2 mm, depth: 4 mm)
+  frame seat = place(origin: [0, 0, -43 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [-14 mm, 0, 7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame volume = place(origin: [21.5 mm, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mute = place(origin: [6.5 mm, 0, 3.6 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame park = place(origin: [13.5 mm, -8.5 mm, 28 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

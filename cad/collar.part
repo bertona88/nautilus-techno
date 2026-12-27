@@ -1,0 +1,11 @@
+partdown 3
+part "Shaft collar" {
+  bought
+  designation "12 mm shaft collar, 20 mm outside, 4 mm wide"
+  material "1018 steel"
+  color "#8c949b"
+  // It keeps the shaft from lifting out if someone picks the machine up by the drum.
+  sketch plan on xy { outline = circle(d: 20 mm) - circle(d: 12.05 mm) }
+  ring = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

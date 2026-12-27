@@ -1,0 +1,12 @@
+partdown 3
+part "Mute pin" {
+  bought
+  designation "3 mm steel pin with ring, 30 mm"
+  material "304 stainless"
+  color "#c3c8cd"
+  // Parked in the yoke; pushed through under a raised hammer it holds that drum silent.
+  sketch rod_plan on xy(-4 mm) { outline = circle(d: 3 mm) }
+  rod = extrude(rod_plan, 32 mm)
+  ring = tube(along: spline([[0, 0, 26 mm], [5 mm, 0, 31 mm], [0, 0, 36 mm], [-5 mm, 0, 31 mm], [0, 0, 26 mm]]), d: 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

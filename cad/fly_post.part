@@ -1,0 +1,11 @@
+partdown 3
+part "Drag wheel post" {
+  bought
+  designation "M8 x 45 low-head bolt with spacer tubes and lock nut"
+  material "304 stainless"
+  color "#c3c8cd"
+  sketch half on xz { profile = polygon([[0, -9 mm], [6.5 mm, -9 mm], [6.5 mm, -4 mm], [3.95 mm, -4 mm], [3.95 mm, 0], [5.5 mm, 0], [5.5 mm, 13.2 mm], [3.95 mm, 13.2 mm], [3.95 mm, 18.2 mm], [5.5 mm, 18.2 mm], [5.5 mm, 25 mm], [3.95 mm, 25 mm], [3.95 mm, 30.2 mm], [6.5 mm, 30.2 mm], [6.5 mm, 37 mm], [0, 37 mm]]) }
+  bolt = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pinion = place(origin: [0, 0, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

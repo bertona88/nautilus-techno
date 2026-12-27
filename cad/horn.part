@@ -1,0 +1,77 @@
+partdown 3
+part "Nautilus bass horn" {
+  material "PETG"
+  color "#d5653f"
+  made by print(walls: 4, infill: 20) then glue
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 2..4 mm "Tube wall"
+  param r_end = 188 mm in 180..190 mm "Spiral radius at the bell"
+  param mouth_d = 62 mm in 56..64 mm "Struck mouth"
+  param top: count = 0 in 0..1 "Piece: bottom 0, top 1"
+  param right: count = 0 in 0..1 "Piece: left 0, right 1"
+  param rear: count = 0 in 0..1 "Piece: front 0, back 1"
+
+  // It lies flat on the table and carries the whole machine. The tube grows 1.7 times every turn, as a real nautilus does.
+  let sq = formula(v, is: v * v)
+  let grow = 0.5306 / 360 deg
+  let rad = formula(t, is: r_end * sq(sq(sq(sq(sq(sq(1 + t * grow / 64)))))))
+  let share = 0.2593
+  let half_deep = formula(t, is: 37 mm - 5 mm * t / 1001 deg)
+  let level = formula(t, is: 5 mm + 1.075 * half_deep(t))
+  let wide = formula(s, is: 1.05 * cos(s) - 0.05 * cos(3 * s))
+  let deep = formula(s, is: 1.05 * sin(s) + 0.05 * sin(3 * s))
+  let out = formula(t, s, i, is: rad(t) + (share * rad(t) - 0.4 mm - i) * wide(s))
+  let spot = formula(t, s, i, is: [-out(t, s, i) * cos(t), -out(t, s, i) * sin(t), level(t) + (half_deep(t) - i) * deep(s)])
+  // The bell opens toward the front, low on the left.
+  let bell_spot = formula(h, s, i, is: [-(r_end + 0.02 * h + h * h / 700 mm) - (share * r_end - 0.4 mm - i + h * h / 1100 mm) * wide(s), -h, 5 mm + 1.075 * 37 mm + h * h / 1400 mm + (37 mm - i + h * h / 1400 mm) * deep(s)])
+
+  // The coiled tube, in one piece from its inner end out to the bell.
+  whorls = sew([plot(t, from: -1001 deg, to: 0 deg, count: 113, at: plot(s, from: 0 deg, to: 360 deg, count: 21, at: spot(t, s, 0 mm))), plot(h, from: 0 mm, to: 90 mm, count: 9, at: plot(s, from: 0 deg, to: 360 deg, count: 21, at: bell_spot(h, s, 0 mm)))])
+  // A web in the grooves ties the turns together.
+  sketch web_plan on xy(30 mm) { outline = circle(r: 136 mm) + polygon([[-95 mm, 90 mm], [-165 mm, 90 mm], [-185 mm, 0], [-175 mm, -30 mm], [-120 mm, -45 mm]]) }
+  web = extrude(web_plan, 28 mm)
+  // A flat duct on top leads from the kick's mouth to the inner end of the coil.
+  let mouth = [87.91 mm, -107.57 mm]
+  sketch duct_plan on xy(82 mm) { outline = slot(from: [18.98 mm, -23.23 mm], to: mouth, width: 101 mm) }
+  duct = extrude(duct_plan, 28 mm)
+  // The mouth stands up through the deck, where the foam paddle slaps it shut.
+  sketch chimney_plan on xy(100 mm) { outline = circle(d: mouth_d + 5 mm, center: mouth) }
+  chimney = extrude(chimney_plan, 66 mm)
+  // Columns carry the deck; feet stand on the table.
+  let col_at = [[108.9 mm, 108.9 mm], [-112.5 mm, 134.1 mm], [-183 mm, 13 mm], [133.3 mm, -35.7 mm], [-105.9 mm, -44.9 mm]]
+  sketch columns_plan on xy(66 mm) { columns = repeat(circle(d: 18 mm), at: col_at) }
+  columns = extrude(columns_plan, 52 mm)
+  let feet_at = [[27.8 mm, 157.6 mm], [-112.5 mm, 134.1 mm], [-183 mm, -10 mm], [135.9 mm, 63.4 mm], [-17.4 mm, -123.8 mm]]
+  sketch feet_plan on xy(2 mm) { feet = repeat(circle(d: 26 mm), at: feet_at) }
+  feet = extrude(feet_plan, 14 mm)
+  // Screws through these lugs pull the top and bottom halves together.
+  let lug_r = formula(t, is: rad(t) * (1 + share) + 3 mm)
+  let lug_at = formula(t, is: [-lug_r(t) * cos(t), -lug_r(t) * sin(t)])
+  let lugs_at = [lug_at(-28 deg), lug_at(-75 deg), lug_at(-120 deg), lug_at(-160 deg), lug_at(-200 deg), lug_at(-240 deg), lug_at(-268 deg), lug_at(-305 deg)]
+  sketch lugs_plan on xy(36 mm) { lugs = repeat(circle(d: 11 mm), at: lugs_at) }
+  lugs = extrude(lugs_plan, 20 mm)
+
+  // The air path.
+  bore = cut(sew: [plot(t, from: -996 deg, to: 0 deg, count: 113, at: plot(s, from: 0 deg, to: 360 deg, count: 21, at: spot(t, s, wall))), plot(h, from: 0 mm, to: 95 mm, count: 9, at: plot(s, from: 0 deg, to: 360 deg, count: 21, at: bell_spot(h, s, wall)))])
+  sketch duct_bore_plan on xy(107.6 mm) { outline = slot(from: [18.98 mm, -23.23 mm], to: mouth, width: 96 mm) }
+  duct_bore = cut(duct_bore_plan, depth: 12.4 mm)
+  sketch link_plan on xy(98 mm) { link = stroke(plot(t, from: -991 deg, to: -900 deg, count: 13, at: [-rad(t) * cos(t), -rad(t) * sin(t)]), width: 12 mm) }
+  link = cut(link_plan, depth: 40 mm)
+  sketch chimney_bore_plan on xy(166 mm) { outline = circle(d: mouth_d, center: mouth) }
+  chimney_bore = cut(chimney_bore_plan, depth: 66 mm)
+  // The motor stands in the hollow middle, walled off from the air.
+  sketch well_plan on xy(82 mm) { outline = circle(d: 65 mm) & slot(from: [18.98 mm, -23.23 mm], to: mouth, width: 101 mm) }
+  well_wall = extrude(well_plan, 28 mm)
+  sketch well_bore_plan on xy { outline = circle(d: 59.5 mm) }
+  well = cut(well_bore_plan)
+
+  deck_screws = hole(columns.top, at: col_at, d: 4.2 mm, depth: 16 mm)
+  lug_screws = hole(lugs.top, at: lugs_at, d: 3.3 mm)
+  // why: eight pieces fit a 256 mm bed; the top seams sit away from the bottom ones so each covers the other.
+  half = split(by: xy(46 mm), half: top)
+  sides = split(by: yz([-30 mm, -10 mm][top]), half: right)
+  ends = split(by: xz([-40 mm, -5 mm][top]), half: 1 - rear)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 46 mm], z: [0, 0, [1, -1][top]])
+}

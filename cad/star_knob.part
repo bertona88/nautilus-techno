@@ -1,0 +1,15 @@
+partdown 3
+part "Clamp knob" {
+  material "PETG"
+  color "#1f5553"
+  made by print(walls: 4, infill: 40)
+  or bought
+  // Undo it half a turn, swing the pod, and pinch it again. An M6 nut presses in from below.
+  sketch plan on xy { outline = round(circle(d: 21 mm) + spin(circle(d: 7 mm, center: [9.5 mm, 0]), count: 6), 1.5 mm) }
+  knob = extrude(plan, 15 mm)
+  crown = fillet(edges(knob.top), 1.5 mm)
+  way = hole(knob.bottom, at: [0, 0], d: 6.3 mm, depth: 12 mm)
+  sketch nut_plan on knob.bottom { nut = ngon(6, across: 10.1 mm) }
+  nut_seat = cut(nut_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

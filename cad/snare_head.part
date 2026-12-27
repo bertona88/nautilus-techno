@@ -1,0 +1,12 @@
+partdown 3
+part "Drum head" {
+  bought
+  designation "Polyester drum film 0.25 mm, {dia:mm} across"
+  material "Polyester film" (density: 1390 kg/m3)
+  color "#f4f2ec"
+  param dia = 90 mm in 78..92 mm "Head diameter"
+  // rough: drawn 0.5 mm thick so that it shows.
+  sketch plan on xy { outline = circle(d: dia) }
+  film = extrude(plan, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

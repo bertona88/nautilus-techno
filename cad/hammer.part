@@ -1,0 +1,31 @@
+partdown 3
+part "Hammer" {
+  material "PETG"
+  color "#d5653f"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is the hinge. +X points to the drum.
+  let axle_x = 35.5 mm
+  let axle_z = -12.7 mm
+  sketch cheek_plan on xz(13.5 mm) { outline = slot(from: [0, 0], to: [38 mm, -1 mm], width: 11 mm, end_width: 9 mm) }
+  cheek = extrude(cheek_plan, 4 mm, down: true)
+  other_cheek = mirror(cheek, across: xz)
+  // The bridge carries the roller below and the steel rod in front.
+  sketch bridge_plan on xz(13.5 mm) { outline = polygon([[27 mm, -5.5 mm], [47 mm, -5.5 mm], [47 mm, 4 mm], [27 mm, 4 mm]], corner: 2 mm) }
+  bridge = extrude(bridge_plan, 27 mm, down: true)
+  // The roller's axle points at the post, so the ramp rolls under it.
+  sketch ear_plan on yz(29 mm) { outline = slot(from: [0, axle_z], to: [0, -3 mm], width: 8 mm) }
+  ear = extrude(ear_plan, 3.6 mm)
+  sketch front_ear_plan on yz(38.4 mm) { outline = slot(from: [0, axle_z], to: [0, -3 mm], width: 8 mm) }
+  front_ear = extrude(front_ear_plan, 3.6 mm)
+  hinge_hole = hole(cheek.front, at: [0, 0], d: 4.2 mm)
+  frame axle_way = place(origin: [28 mm, 0, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  axle_hole = hole(axle_way, at: [0, 0], d: 3 mm)
+  spring_seat = hole(bridge.top, at: [axle_x, 0], d: 9 mm, depth: 2 mm)
+  rod_hole = hole(bridge.right, at: [0, 0], d: 3.1 mm, depth: 14 mm)
+  rod_screw = hole(bridge.top, at: [43 mm, 0], thread: "M3", depth: 5 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame axle = place(origin: [axle_x - 2 mm, 0, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rod = place(origin: [33 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

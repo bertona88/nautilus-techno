@@ -1,0 +1,24 @@
+partdown 3
+part "Bearing tower" {
+  material "PETG"
+  color "#efe4cf"
+  made by print(walls: 5, infill: 40)
+  or made by machine, material "6061-T6"
+  // It hangs through the deck so its two bearings sit apart and hold the sun gear level. The motor bolts under it.
+  sketch body_plan on xz { profile = polygon([[0, -37 mm], [28.5 mm, -37 mm], [28.5 mm, 0], [40 mm, 0], [40 mm, 4 mm], [24 mm, 4 mm], [20 mm, 8 mm], [20 mm, 11 mm], [0, 11 mm]]) }
+  body = revolve(body_plan, axis: y)
+  shaft_way = hole(body.top, at: [0, 0], d: 22 mm)
+  top_seat = hole(body.top, at: [0, 0], d: 28.1 mm, depth: 8 mm)
+  low_room = hole(body.bottom, at: [0, 0], d: 36 mm, depth: 15 mm)
+  low_seat = hole(body.bottom, at: [0, 0], d: 28.1 mm, depth: 23 mm)
+  frame flange_top = place(origin: [0, 0, 4 mm], z: [0, 0, 1])
+  deck_screws = hole(flange_top, at: ring(center: [0, 0], d: 69 mm, count: 4, start: 45 deg), d: 3.4 mm)
+  motor_screws = hole(body.bottom, at: ring(center: [0, 0], d: 47 mm, count: 3), d: 2.6 mm, depth: 12 mm)
+  // A window to reach the grub screw on the shaft.
+  frame window_way = place(origin: [0, -28 mm, -29 mm], z: [0, -1, 0])
+  window = hole(window_way, at: [0, 0], d: 9 mm, depth: 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bearing = place(origin: [0, 0, 3 mm], z: [0, 0, 1])
+  frame low_bearing = place(origin: [0, 0, -22 mm], z: [0, 0, 1])
+  frame plate = place(origin: [0, 0, -37 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

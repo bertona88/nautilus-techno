@@ -1,0 +1,15 @@
+partdown 3
+part "Mallet" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then drill
+  or made by print(walls: 6, infill: 100), material "TPU"
+  param reach = 56 mm in 48..100 mm "Post to strike point"
+  // rough: the spring steel rod is drawn as one body with its head; it is a 3 mm rod glued in.
+  sketch rod_plan on yz { outline = circle(d: 3 mm) }
+  rod = extrude(rod_plan, reach - 19 mm)
+  sketch head_half on xz { profile = path([reach - 19 mm, -4.7 mm], line([reach - 15 mm, -4.2 mm]), line([reach - 12.5 mm, -2 mm]), line([reach - 12.5 mm, 7 mm]), line([reach - 14 mm, 8 mm]), line([reach - 19 mm, 8 mm])) }
+  head = revolve(head_half, axis: y, at: reach - 19 mm)
+  color rod "#8c949b"
+  frame rod_end = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

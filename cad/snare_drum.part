@@ -1,0 +1,28 @@
+partdown 3
+part "Snare shell" {
+  material "PETG"
+  color "#d5653f"
+  made by print(walls: 4, infill: 20)
+  or made by bend then glue, material "Beech" (density: 700 kg/m3)
+  param outer = 90 mm in 86..92 mm "Shell outside"
+  // A real little snare: a tight film head on top, steel wires rattling below.
+  sketch plan on xy(7 mm) { outline = circle(d: outer) }
+  shell = extrude(plan, 26 mm)
+  // Six lugs take the hoop's screws; three feet stand on the saucer.
+  sketch lugs_plan on xy(15 mm) { lugs = spin(circle(d: 8 mm, center: [47 mm, 0]), count: 6) }
+  lugs = extrude(lugs_plan, 9 mm)
+  sketch feet_plan on xy { feet = spin(circle(d: 8.6 mm, center: [43 mm, 0]), count: 3) }
+  feet = extrude(feet_plan, 12 mm)
+  sketch inside_plan on xy { outline = circle(d: outer - 6 mm) }
+  inside = cut(inside_plan)
+  // A narrow ledge inside: the lower film glues under it.
+  sketch ledge_plan on xy(9 mm) { outline = circle(d: outer - 5 mm) - circle(d: outer - 13 mm) }
+  ledge = extrude(ledge_plan, 2 mm)
+  lug_screws = hole(lugs.top, at: ring(center: [0, 0], d: 95.4 mm, count: 6), d: 2.6 mm, depth: 8.9 mm)
+  foot_screws = hole(feet.bottom, at: ring(center: [0, 0], d: 87.6 mm, count: 3), d: 2.5 mm, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_head = place(origin: [0, 0, 8.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hoop = place(origin: [0, 0, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wires = place(origin: [0, 0, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

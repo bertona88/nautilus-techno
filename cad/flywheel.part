@@ -1,0 +1,20 @@
+partdown 3
+part "Drag wheel" {
+  material "1018 steel"
+  color "#9fa8b0"
+  made by laser then grind
+  or made by turn
+  param dia = 84 mm in 78..86 mm "Diameter"
+  param thick = 10 mm in 8..11 mm "Thickness"
+  // Six turns a bar. Rest a finger on it and the whole beat drags, like slowing a record.
+  sketch plan on xy {
+    disc = circle(d: dia)
+    bore = circle(d: 14 mm)
+    grip = spin(circle(d: 9 mm, center: [45 mm, 0]), count: 18)
+    windows = spin(circle(d: 13 mm, center: [25.5 mm, 0]), count: 6)
+    outline = disc - bore - grip - windows
+  }
+  wheel = extrude(plan, thick)
+  screws = hole(wheel.bottom, at: ring(center: [0, 0], d: 21 mm, count: 3), d: 3.2 mm, countersink_d: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

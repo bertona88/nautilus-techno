@@ -1,0 +1,52 @@
+{
+ "title": "Kick slap (edited)",
+ "format": "5.160",
+ "target": 3,
+ "body": "kick_hammer",
+ "inputs": [
+  "kick_pad.mass + kick_hammer.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1h3r3562166136261;axis=z;parts=067zc,16,1 11cau,4,1 1y3aj,8,1 2361o,1,0 2exv5,1,0 3uvj5,1,0 49k5b,4,1 593qj,1,0 7w3wf,2,0 7xohg,1,0 8388b,4,1 8lbjc,1,0 8pa8i,1,1 9qdye,3,0 b1jxn,1,0 c4lwp,3,0 cant4,1,0 coqgx,2,0 czrvw,3,1 d3f97,1,0 fh292,4,1 g3w8y,1,0 iby46,4,0 ie7va,1,0 izt90,1,0 jcxzl,4,0 ow00m,4,0 phkqu,2,0 podqt,4,0 ps9gv,4,1 qpc0o,1,0 rfz6d,1,0 ro785,1,1 slsdd,1,1 srirg,1,0 talwn,8,2 tp2r7,1,0 ul3jd,1,0 v5n6k,2,0 v89ho,1,0 vafqp,3,0 w6cz2,1,0 xn2uk,4,1 y2u18,1,0 y4afi,1,0 ye7tx,1,0 yosw9,1,0 z62uh,1,0;067zc:contact=-5.5,117,33.5,37.5 -33,33,-5,5 -16.7,20.7,-16.7,-7.7;11cau:contact=-5.5,117,31.3,40.1 -33,33,-4.4,4.4 -16.7,20.7,12.9,15.4;1y3aj:contact=-5.5,117,-5.5,117 -33,33,-33,33 -16.7,20.7,-16.7,-5.7;49k5b:contact=-5.5,117,31.7,39.5 -33,33,-3.8,3.8 -16.7,20.7,4.4,13;8388b:contact=-5.5,117,22,33.6 -33,33,-33,-4.5 -16.7,20.7,19,20.7;8pa8i:contact=-5.5,117,-5.5,112.3 -33,33,21.6,33 -16.7,20.7,-9.6,-5.3;czrvw:contact=-5.5,117,-5.5,50.6 -33,33,-33,33 -16.7,20.7,-16.7,-9.7;fh292:contact=-5.5,117,6.8,21 -33,33,-7.5,7.5 -16.7,20.7,-16.7,20.7;ps9gv:contact=-5.5,117,25.8,46.1 -33,33,-9.9,9.9 -16.7,20.7,13.8,20.7;ro785:contact=-5.5,117,51,117 -33,33,-33,33 -16.7,20.7,-5.5,2.5;slsdd:contact=-5.5,117,-5.5,112.3 -33,33,21.6,33 -16.7,20.7,-16.7,-6.8;talwn:contact=-5.5,117,-2,29,2,42 -33,33,-15,-1.5,1.5,15 -16.7,20.7,-14.2,-2,-11.2,2;xn2uk:contact=-5.5,117,-5.5,43.4 -33,33,-8.5,8.5 -16.7,20.7,-7.6,20.7;talwn:material=1018 steel;xn2uk:material=PETG;kick_pad.mass + kick_hammer.mass @ kick_pad.mass:g1:2.447458 kick_hammer.mass:g1:46.63982 @ kick_pad.mass+kick_hammer.mass=49.08728;ro785:layout=4350,0,84,0,-1.5,122.5,66,37.4;making=kl743x;weighed=913tyy,1pwshzv 1tklome,qhhciq;#=1sgpua6",
+  "touches": "0=1;0:talwn=1;1=1;1:xn2uk=1;2=1;2:ro785=1",
+  "strength": "formed=",
+  "answer": "source=d1h3r3562166136261;axis=z;solid=3061983714;strength=752591957;up=[0.014,0,1];asked=4008483369;seconds=13"
+ },
+ "partBox": [
+  [-5.5,-32.97,-16.7],
+  [117,32.97,20.77]
+ ],
+ "partUp": [0.014,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Hinge pin",
+   "faces": [
+    "hinge_hole hole [0,1,0] from [-2.1,-13.5,-2.1] to [2.1,-9.5,2.1] 0t7z-m3x4-299-j0bz-@8n9f",
+    "hinge_hole hole [0,1,0] from [-2.1,9.5,-2.1] to [2.1,13.5,2.1] 0t7z-o4ff-299-j0bz-@8n9f"
+   ]
+  },
+  {
+   "name": "Spring",
+   "faces": [
+    "spring_seat flat [0,0,1] from [31,-4.5,2] to [40,4.5,2] 0t7z-lpm3-78-@sz5a"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Slap",
+   "faces": [
+    "rib flat [0,0,-1] from [51.46,-32.97,2.5] to [117,32.97,2.5] 0t7z-lpm3-79-@o4qu"
+   ],
+   "force": [0,0,"63.743225 N"]
+  }
+ ],
+ "original": {
+  "mark": 2080787616,
+  "setup": "{\"title\":\"Kick slap\",\"target\":3,\"partBox\":[[-5.5,-32.97,-16.7],[117,32.97,20.77]],\"partUp\":[0.014,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Hinge pin\",\"faces\":[\"hinge_hole hole [0,1,0] from [-2.1,-13.5,-2.1] to [2.1,-9.5,2.1] 0t7z-m3x4-299-j0bz-@8n9f\",\"hinge_hole hole [0,1,0] from [-2.1,9.5,-2.1] to [2.1,13.5,2.1] 0t7z-o4ff-299-j0bz-@8n9f\"]},{\"name\":\"Spring\",\"faces\":[\"spring_seat flat [0,0,1] from [31,-4.5,2] to [40,4.5,2] 0t7z-lpm3-78-@sz5a\"],\"rests\":true}],\"forces\":[{\"name\":\"Slap\",\"faces\":[\"rib flat [0,0,-1] from [51.46,-32.97,2.5] to [117,32.97,2.5] 0t7z-lpm3-79-@o4qu\"],\"newtons\":[0,0,30]}],\"madeFor\":{\"loads\":\"source=d7xnj2p2166136261;axis=z;parts=067zc,16,1 11cau,4,1 1y3aj,8,1 2361o,1,0 2exv5,1,0 3uvj5,1,0 49k5b,4,1 593qj,1,0 7w3wf,2,0 7xohg,1,0 8388b,4,1 8lbjc,1,0 8pa8i,1,1 9qdye,3,0 b1jxn,1,0 c4lwp,3,0 cant4,1,0 coqgx,2,0 czrvw,3,1 d3f97,1,0 fh292,4,1 g3w8y,1,0 iby46,4,0 ie7va,1,0 izt90,1,0 jcxzl,4,0 ow00m,4,0 phkqu,2,0 podqt,4,0 ps9gv,4,1 qpc0o,1,0 rfz6d,1,0 ro785,1,1 slsdd,1,1 srirg,1,0 talwn,8,2 tp2r7,1,0 ul3jd,1,0 v5n6k,2,0 v89ho,1,0 vafqp,3,0 w6cz2,1,0 xn2uk,4,1 y2u18,1,0 y4afi,1,0 ye7tx,1,0 yosw9,1,0 z62uh,1,0;067zc:contact=-5.5,117,33.5,37.5 -33,33,-5,5 -16.7,20.7,-16.7,-7.7;11cau:contact=-5.5,117,31.3,40.1 -33,33,-4.4,4.4 -16.7,20.7,12.9,15.4;1y3aj:contact=-5.5,117,-5.5,117 -33,33,-33,33 -16.7,20.7,-16.7,-5.9;49k5b:contact=-5.5,117,31.7,39.5 -33,33,-3.8,3.8 -16.7,20.7,4.4,13;8388b:contact=-5.5,117,22,33.6 -33,33,-33,-4.5 -16.7,20.7,19,20.7;8pa8i:contact=-5.5,117,-5.5,112.3 -33,33,21.6,33 -16.7,20.7,-9.6,-5.3;czrvw:contact=-5.5,117,-5.5,50.6 -33,33,-33,33 -16.7,20.7,-16.7,-9.7;fh292:contact=-5.5,117,6.8,21 -33,33,-7.5,7.5 -16.7,20.7,-16.7,20.7;ps9gv:contact=-5.5,117,25.8,46.1 -33,33,-9.9,9.9 -16.7,20.7,13.8,20.7;ro785:contact=-5.5,117,51,117 -33,33,-33,33 -16.7,20.7,-5.5,2.5;slsdd:contact=-5.5,117,-5.5,112.3 -33,33,21.6,33 -16.7,20.7,-16.7,-6.8;talwn:contact=-5.5,117,-2,29,2,42 -33,33,-15,-1.5,1.5,15 -16.7,20.7,-14.2,-2,-11.2,2;xn2uk:contact=-5.5,117,-5.5,43.4 -33,33,-8.5,8.5 -16.7,20.7,-7.6,20.7;talwn:material=1018 steel;xn2uk:material=PETG;kick_pad.mass + kick_hammer.mass @ kick_pad.mass:g1:2.447458 kick_hammer.mass:g1:46.63982 @ kick_pad.mass+kick_hammer.mass=49.08728;ro785:layout=4350,0,84,0,-1.5,122.5,66,37.4;making=syo346;weighed=913tyy,1pwshzv 1tklome,qhhciq;#=vhbyco\",\"touches\":\"0=1;0:talwn=1;1=1;1:xn2uk=1;2=1;2:ro785=1\"},\"format\":\"5.160\"}"
+ }
+}

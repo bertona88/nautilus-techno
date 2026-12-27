@@ -1,0 +1,11 @@
+partdown 3
+part "Hat nut" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then thread
+  // Tighter closes the hats to a dry tick; looser lets them hiss.
+  sketch plan on xy { outline = circle(d: 13 mm) - spin(circle(d: 2 mm, center: [6.9 mm, 0]), count: 12) }
+  nut = extrude(plan, 8 mm)
+  bore = hole(nut.top, at: [0, 0], thread: "M6")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

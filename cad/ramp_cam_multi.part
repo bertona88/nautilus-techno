@@ -1,0 +1,23 @@
+partdown 3
+part "Ramp cam, several hits" {
+  material "PA12"
+  color "#c9a24a"
+  made by print(process: "SLS")
+  or made by print(walls: 6, infill: 60), material "PETG"
+
+  param lobes: count = 2 in 2..4 "Hits per turn"
+  param lift = 8 mm in 5..8 mm "Hammer lift"
+  param base = 2 mm in 1.5..3 mm "Base"
+
+  // The hammer's roller climbs this ramp, then falls off its edge.
+  sketch base_plan on xy { outline = circle(r: 26 mm) - circle(r: 15.5 mm) }
+  ring = extrude(base_plan, base)
+  let one = 360 deg / lobes
+  let high = formula(u, is: base - 0.5 mm + 0.5 mm * min(1, u * 30) + lift * max(0, min(1, (u - 0.1) / 0.84)))
+  let corner = formula(a, r, h, is: [r * cos(a), r * sin(a), h])
+  ramp = sew([plot(u, from: 0, to: 0.985, count: 49, at: [corner(u * one, 16.5 mm, 1 mm), corner(u * one, 16.5 mm, 1 mm), corner(u * one, 25.5 mm, 1 mm), corner(u * one, 25.5 mm, 1 mm), corner(u * one, 25.5 mm, high(u)), corner(u * one, 25.5 mm, high(u)), corner(u * one, 16.5 mm, high(u)), corner(u * one, 16.5 mm, high(u)), corner(u * one, 16.5 mm, 1 mm), corner(u * one, 16.5 mm, 1 mm)])])
+  ramps = spin(ramp, count: lobes, about: z)
+  // Two screws from below lock the cam to its gear.
+  screws = hole(ring.bottom, at: [[-12.73 mm, -12.73 mm], [12.73 mm, 12.73 mm]], d: 2.5 mm, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

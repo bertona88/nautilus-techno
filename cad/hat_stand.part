@@ -1,0 +1,13 @@
+partdown 3
+part "Hat stand" {
+  material "304 stainless"
+  color "#c3c8cd"
+  made by turn then thread
+  // It screws into the saucer; both hats drop over it before the nut goes on.
+  sketch half on xz { profile = polygon([[0, -10 mm], [2.95 mm, -10 mm], [2.95 mm, 0], [7 mm, 0], [7 mm, 3 mm], [5 mm, 5 mm], [5 mm, 16 mm], [8 mm, 17 mm], [8 mm, 18 mm], [2.95 mm, 18 mm], [2.95 mm, 52 mm], [0, 52 mm]]) }
+  stand = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_hat = place(origin: [0, 0, 29.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_hat = place(origin: [0, 0, 28.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [0, 0, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

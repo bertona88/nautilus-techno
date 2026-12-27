@@ -1,0 +1,11 @@
+partdown 3
+part "Spring cap" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // It goes in from below, over the tip of the volume screw, and pushes the spring.
+  sketch half on xz { profile = polygon([[0, 0], [4.4 mm, 0], [4.4 mm, 2.4 mm], [2.6 mm, 2.4 mm], [2.6 mm, 1 mm], [0, 1 mm]]) }
+  cap = revolve(half, axis: y)
+  frame spring_side = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Foam paddle pad" {
+  bought
+  designation "EVA foam disc 66 mm x 8 mm"
+  material "EVA foam" (density: 90 kg/m3)
+  color "#f2efe8"
+  sketch plan on xy { outline = circle(d: 66 mm) }
+  pad = extrude(plan, 8 mm)
+  soft = fillet(edges(pad.top), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,46 @@
+{
+ "title": "Lean on gear",
+ "format": "5.160",
+ "target": 2,
+ "body": "sun",
+ "inputs": [
+  "shaft.xsize"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1h3r3562166136261;axis=z;parts=067zc,16,2 11cau,4,0 1y3aj,8,1 2361o,1,1 2exv5,1,0 3uvj5,1,0 49k5b,4,0 593qj,1,0 7w3wf,2,0 7xohg,1,0 8388b,4,0 8lbjc,1,0 8pa8i,1,0 9qdye,3,0 b1jxn,1,1 c4lwp,3,0 cant4,1,0 coqgx,2,1 czrvw,3,2 d3f97,1,1 fh292,4,1 g3w8y,1,1 hf12t,1,0 iby46,4,0 ie7va,1,0 izt90,1,0 jcxzl,4,0 ow00m,4,0 phkqu,2,2 podqt,4,0 ps9gv,4,0 rfz6d,1,0 ro785,1,0 slsdd,1,1 srirg,1,0 talwn,8,0 tp2r7,1,0 ul3jd,1,0 v5n6k,2,0 v89ho,1,0 vafqp,3,3 w6cz2,1,1 xn2uk,4,0 y2u18,1,0 y4afi,1,1 ye7tx,1,0 yosw9,1,0 z62uh,1,0;067zc:contact=-98,98,-98,-98,-76.1,-76.1 -98,98,-93.3,-93.3,-67.2,-67.2 -2,12,0,7,7,12;1y3aj:contact=-98,98,-44.6,98 -98,98,-98,7 -2,12,-2,12;2361o:contact=-98,98,84,98 -98,98,-67.3,52.3 -2,12,0,12;b1jxn:contact=-98,98,-14.9,14.9 -98,98,-14.9,14.9 -2,12,7.5,12;coqgx:contact=-98,98,-98,-23.6 -98,98,81.6,98 -2,12,10,12;czrvw:contact=-98,98,-42.8,-30.3,30.3,42.8 -98,98,-98,83.3,-83.3,98 -2,12,12,12,12,12;d3f97:contact=-98,98,-98,-87.7 -98,98,3.8,46.6 -2,12,-2,12;fh292:contact=-98,98,-98,-79.3 -98,98,-90.1,-70.4 -2,12,-2,12;g3w8y:contact=-98,98,-98,-60.6 -98,98,-98,-51.7 -2,12,12,12;phkqu:contact=-98,98,-30,-15,15,30 -98,98,-30,-15,15,30 -2,12,-2,4,-2,5.5;slsdd:contact=-98,98,-95,95 -98,98,-95,95 -2,12,4,12;vafqp:contact=-98,98,-98,-40.2,-27.7,-55.2,27.7,40.2 -98,98,-98,-98,85.9,-85.9,-46.3,98 -2,12,0,0,0,12,12,12;w6cz2:contact=-98,98,96.1,98 -98,98,49.7,98 -2,12,-2,12;y4afi:contact=-98,98,-30,30 -98,98,-30,30 -2,12,-2,12;1y3aj:material=PETG;y4afi:material=1018 steel;phkqu:material=Wool felt;shaft.xsize @ shaft.xsize:mm1:59.99486 @ shaft.xsize=59.99486;y4afi:layout=4200,0,0,0,-18,196,196,14;#=kcm4ml",
+  "touches": "0=1;0:1y3aj=0.42;0:y4afi=1;0:phkqu=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d1h3r3562166136261;axis=z;solid=4273427943;strength=1045815115;up=[0,0,1];asked=1710537008;seconds=24",
+  "edges": "nbgbnq=x -22~22 -89~89 middle min0:-10.5 max0:10.5,y -22~22 -89~89 middle min0:-10.5 max0:10.5|web hole [0,0,1] from [-10.5,-10.5,-2] to [10.5,10.5,4] 0t7z-lpm3-90-@jxog;1va0umg=x 90~90 -98~98 near min0:93.42 max1:85.5,y 0~0 -98~98 middle max2:-1.94 min3:1.94,z 12~12 12~12 near min:12 min:12|rim flat [1,-0.03,0] from [93.42,-3.92,0] to [93.47,-2.2,12] 0t7z-c92a-100-4d1f-fahq-@va7t|rim hole [0,0,1] from [-85.5,-85.5,4] to [85.5,85.5,12] 0t7z-lpm3-15-@k43r|rim flat [0.26,-0.97,0] from [93.47,-2.2,0] to [94.44,-1.94,12] 0t7z-qstn-104-kbhh-hf8f-@phuk|rim flat [0.26,0.97,0] from [93.47,1.94,0] to [94.44,2.2,12] 0t7z-86cl-104-5zsc-1na2-@2qwk"
+ },
+ "partBox": [
+  [-98,-98,-2],
+  [98,98,12]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Steel flange",
+   "faces": [
+    "web flat [0,0,-1] from [-89,-89,-2] to [89,89,-2] 0t7z-lpm3-63-@sjhz"
+   ],
+   "between": {
+    "x": ["-22 mm","22 mm"],
+    "y": ["-22 mm","22 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand",
+   "faces": [
+    "rim flat [0,0,1] from [-98,-98,12] to [98,98,12] 0t7z-lpm3-15-@u0zg"
+   ],
+   "spot": ["90 mm",0,"12 mm"],
+   "force": [0,0,"-150 N"]
+  }
+ ]
+}

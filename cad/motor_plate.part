@@ -1,0 +1,14 @@
+partdown 3
+part "Motor plate" {
+  material "6061-T6"
+  color "#aeb4ba"
+  made by laser then drill
+  or made by print(walls: 6, infill: 100), material "PETG"
+  // Screw the motor to it first, then the plate to the tower.
+  sketch plan on xy(-3 mm) { outline = circle(d: 57 mm) - circle(d: 13 mm) }
+  plate = extrude(plan, 3 mm)
+  motor_screws = hole(plate.top, at: ring(center: [-7 mm, 0], d: 31 mm, count: 6, start: 30 deg), d: 3.2 mm)
+  tower_screws = hole(plate.top, at: ring(center: [0, 0], d: 47 mm, count: 3), d: 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor = place(origin: [0, 0, -3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,1622 @@
+{
+ "title": "Build it",
+ "about": "Make the parts and put them together",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "{material} filament, cream",
+   "parts": [
+    "tower.part",
+    "sun_gear.part",
+    "drum_bowl.part",
+    "pod.part",
+    "snare_pod.part",
+    "hat_pod.part",
+    "yoke.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, coral",
+   "parts": [
+    "horn.part",
+    "pod_gear.part",
+    "big_pod_gear.part",
+    "snare_drum.part",
+    "hammer.part",
+    "kick_hammer.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, dark teal",
+   "parts": [
+    "star_knob.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "Nylon prints from a print service",
+   "parts": [
+    "ramp_cam.part",
+    "ramp_cam_multi.part",
+    "fly_pinion.part"
+   ],
+   "note": "Or print them in PETG and expect to replace the cams as they wear"
+  },
+  {
+   "name": "Beech, 30 mm square",
+   "parts": [
+    "leg.part"
+   ],
+   "note": "About {4 * (leg.tall + 30 mm) as length} in all",
+   "count": 1
+  },
+  {
+   "name": "M6 × 25 countersunk bolt",
+   "count": 4,
+   "note": "For the legs"
+  },
+  {
+   "name": "M5 × 16 countersunk screw",
+   "count": 5,
+   "note": "Deck to horn. They cut their own thread in the plastic"
+  },
+  {
+   "name": "M3 × 25 bolt with nut",
+   "count": 8,
+   "note": "For the lugs round the horn"
+  },
+  {
+   "name": "M3 × 12 bolt with nut",
+   "count": 4,
+   "note": "Bearing tower to deck"
+  },
+  {
+   "name": "M3 × 10 screw",
+   "count": 9,
+   "note": "Three for the motor plate, six for the tongue disc"
+  },
+  {
+   "name": "M3 × 6 screw",
+   "count": 6,
+   "note": "Motor to its plate"
+  },
+  {
+   "name": "M3 × 16 countersunk screw",
+   "count": 14,
+   "note": "Eight for the cams, three for the drag wheel, three for the snare's feet"
+  },
+  {
+   "name": "M3 × 12 screw",
+   "count": 6,
+   "note": "For the snare hoop"
+  },
+  {
+   "name": "M4 × 16 bolt, washer and nut",
+   "count": 4,
+   "note": "Drum bowl to sun gear"
+  },
+  {
+   "name": "M4 × 6 grub screw",
+   "count": 1,
+   "note": "Main shaft to motor"
+  },
+  {
+   "name": "M3 × 4 grub screw",
+   "count": 3,
+   "note": "One for each mallet"
+  },
+  {
+   "name": "M3 and M6 felt washers",
+   "count": 14
+  },
+  {
+   "name": "Felt pads, 16 mm and 25 mm, stick-on",
+   "count": 9,
+   "note": "Four small ones for the legs, five large ones for the horn's feet"
+  },
+  {
+   "name": "12 V 3 A plug-in power supply with socket",
+   "count": 1,
+   "note": "A sealed, certified one. Nothing here carries mains voltage"
+  },
+  {
+   "name": "3 A inline fuse and holder",
+   "count": 1
+  },
+  {
+   "name": "0.75 mm² wire, red and black",
+   "note": "2 m of each"
+  },
+  {
+   "name": "Thick epoxy, contact glue, thin superglue, silicone sealant, retaining glue, thin leather"
+  }
+ ],
+ "tools": [
+  "3D printer",
+  "Soldering iron",
+  "Hex keys, 1.5 to 5 mm",
+  "M6, M5 and M3 taps",
+  "10 and 13 mm wrenches",
+  "Drill with 2 to 8 mm bits",
+  "Countersink bit",
+  "Files and sandpaper",
+  "Clamps and tape",
+  "Phone with a tuner app"
+ ],
+ "inputs": [
+  "116 mm <= leg.tall <= 120 mm",
+  "5 mm <= ramp_cam.lift <= 8 mm",
+  "180 mm <= horn.r_end <= 190 mm"
+ ],
+ "before": [
+  {
+   "title": "Print one pod gear and test it",
+   "note": "Before printing the rest, push a 608 bearing in: it should go by hand and stay.\nToo tight or loose? Change your slicer's hole compensation and try again.\nThe 28 mm bearings and the pins depend on it too."
+  }
+ ],
+ "cut": {
+  "laser": {
+   "sheet": [
+    "1000 mm",
+    "500 mm"
+   ]
+  }
+ },
+ "making": [
+  {
+   "parts": [
+    "deck.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Have the steel deck cut",
+     "note": "{deck.thick as length} mild steel. Send its DXF to a laser cutting service.\nThe notches round the rim mark the sixteenths. The deep ones are the beats.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Countersink the nine screw holes",
+     "note": "From the top. Five fit an M5 countersunk head, four fit an M6.\nStop when a head sits flush, or the saucers catch on it.",
+     "do": {
+      "tool": "countersink",
+      "on": "column_screws + leg_screws",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Take off every sharp edge",
+     "note": "File the rim, the slots and the big holes until a finger runs along them freely.\nHands slide over this all the time.",
+     "do": {
+      "tool": "file",
+      "on": "outline + through",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Paint it",
+     "note": "Degrease, prime, then two thin coats of dark teal.\nKeep paint out of the slots.",
+     "do": {
+      "tool": "spray_can",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tongue_disc.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Order the steel tongue disc",
+     "note": "{tongue_disc.thick as length} thick, from the same service.\nAsk for flat, with the burrs taken off.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Smooth the slots and oil it",
+     "note": "Take every sharp edge off with a file: this disc turns near your hands.\nWipe with a thin coat of oil against rust. Tuning comes last.",
+     "do": [
+      {
+       "tool": "file",
+       "on": "outline + through",
+       "in": "clamps"
+      },
+      {
+       "tool": "rag",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "flywheel.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Order the steel drag wheel",
+     "note": "{flywheel.thick as length} thick, from the same service.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Countersink and round it off",
+     "note": "Countersink the three small holes on one side for M3 heads.\nFingers rest on the rim to drag the beat, so no burr may stay.",
+     "do": [
+      {
+       "tool": "countersink",
+       "on": "screws",
+       "in": "clamps"
+      },
+      {
+       "tool": "file",
+       "on": "outline",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "motor_plate.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Order the motor plate",
+     "note": "3 mm aluminum, from the same service.\nCheck its six small holes against your motor before you order.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Clean up its holes",
+     "note": "Open them to 3.2 mm if the laser left them tight.",
+     "do": {
+      "tool": "drill",
+      "on": "motor_screws + tower_screws",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hat.part"
+   ],
+   "inputs": [
+    "method = Laser and spin"
+   ],
+   "steps": [
+    {
+     "title": "Have two brass hats spun",
+     "note": "0.8 mm brass discs, spun by a metal spinner. Give them the STEP file.\nOr buy two small 80 mm brass cymbals with a 6 mm hole.",
+     "do": {
+      "tool": "spinning_lathe"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main_shaft.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the main shaft",
+     "note": "A turning shop makes it from the STEP file, in one piece.\nThe 12 mm end must slide through the bearings by hand.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Drill and thread it",
+     "note": "The shop does this too: a 6 mm hole for the motor's shaft with an M4 thread in the side, and M12 × 1.5 on the top end.",
+     "do": [
+      {
+       "tool": "tailstock_drill",
+       "on": "motor_socket",
+       "in": "metal_lathe",
+       "spindle": "running"
+      },
+      {
+       "tool": "tap",
+       "on": "grub",
+       "in": "vise"
+      },
+      {
+       "tool": "die",
+       "does": "thread",
+       "on": "rod",
+       "where": "z > 21 mm",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "clutch_nut.part",
+    "snare_hoop.part",
+    "tempo_knob.part",
+    "hat_nut.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the drilled brass parts",
+     "note": "From the same turning shop.\nTo save money, print the hoop and the knob instead: change them in Parts.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Drill and thread their holes",
+     "note": "M12 × 1.5 in the slip clutch nut, M6 in the hat nut.",
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "holes",
+       "in": "vise"
+      },
+      {
+       "tool": "tap",
+       "on": "threads",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mallet.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the three mallet heads",
+     "note": "Brass heads, each on a 3 mm spring steel rod.\nThe drawing gives each length: the snare's is longest, the hats' shortest.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Drill the heads and glue the rods in",
+     "note": "3 mm holes, epoxy, overnight.\nGlue thin leather on the head for the steel tongues, or it clanks.",
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "head"
+      },
+      {
+       "tool": "glue",
+       "on": "head"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "volume_knob.part",
+    "hat_stand.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the threaded parts",
+     "note": "Four volume screws with an M5 thread, and the hat stand with M6 on both ends.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Cut their threads",
+     "note": "The shop does this in the same visit.",
+     "do": [
+      {
+       "tool": "die",
+       "does": "thread",
+       "on": "volume_knob.part.stud",
+       "in": "vise"
+      },
+      {
+       "tool": "die",
+       "does": "thread",
+       "on": "hat_stand.part.all",
+       "where": "z < 0 mm",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ding.part",
+    "spring_cap.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the dome and spring caps",
+     "note": "Turned brass, or print them.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg.part"
+   ],
+   "inputs": [
+    "method = Turn"
+   ],
+   "steps": [
+    {
+     "title": "Turn four beech legs",
+     "note": "From 30 mm square beech, {leg.tall as length} tall, all exactly the same.\nNo wood lathe? Print them: change them in Parts.",
+     "do": {
+      "tool": "turning_gouge",
+      "on": "all - holes",
+      "in": "wood_lathe"
+     }
+    },
+    {
+     "title": "Drill and tap the legs",
+     "note": "5 mm hole, 30 mm deep, straight down the middle of the wide end.\nCut an M6 thread, soak it with thin superglue, let it dry, and run the tap through again.",
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "insert",
+       "in": "vise",
+       "up": "+z"
+      },
+      {
+       "tool": "tap",
+       "on": "insert",
+       "in": "vise",
+       "up": "+z"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "fly_post",
+  "head",
+  "low_head",
+  "kick_spring",
+  "kick_post",
+  "kick_guide",
+  "kick_bolt",
+  "kick_knob",
+  "kick_volume",
+  "kick_cap",
+  "snare_spring",
+  "snare_post",
+  "snare_guide",
+  "snare_bolt",
+  "snare_knob",
+  "snare_volume",
+  "snare_cap",
+  "hat_spring",
+  "hat_post",
+  "hat_guide",
+  "hat_bolt",
+  "hat_knob",
+  "hat_volume",
+  "hat_cap",
+  "hang_spring",
+  "hang_post",
+  "hang_guide",
+  "hang_bolt",
+  "hang_knob",
+  "hang_volume",
+  "hang_cap"
+ ],
+ "steps": [
+  {
+   "title": "Glue the bottom of the horn",
+   "note": "Dry-fit the four flat-bottomed pieces first.\nSpread thick epoxy on both faces, press them together on a flat table, and tape.\nLeave it a day.",
+   "moves": [
+    {
+     "on": "horn_low_left_front",
+     "up": "+z"
+    },
+    {
+     "add": "horn_low_left_back",
+     "on": "horn_low_left_front",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "horn_low_right_front",
+     "on": "horn_low_left_front",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "horn_low_right_back",
+     "on": "horn_low_right_front",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the top of the horn",
+   "note": "The four pieces with the columns and the chimney, the same way.\nTheir joints fall in other places than the bottom's: that is right.",
+   "moves": [
+    {
+     "add": "horn_top_left_front",
+     "on": "horn_low_left_front",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "horn_top_left_back",
+     "on": "horn_top_left_front",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "horn_top_right_front",
+     "on": "horn_top_left_front",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "horn_top_right_back",
+     "on": "horn_top_right_front",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Close the horn with eight bolts",
+   "note": "Epoxy all along both halves' edges, inner walls too, then lower the top on.\nM3 × 25 bolts through the lugs, snug, not tight.\nNext day, blow in the chimney with a hand over the bell: any hiss is a leak that costs bass. Seal it.\nStick a large felt pad under each of the five feet.",
+   "show": [
+    "horn_low_left_front"
+   ]
+  },
+  {
+   "title": "Bolt the four legs on",
+   "note": "M6 × 25 countersunk bolts down through the deck, a leg spun up on each.\nSmall felt pads underneath: with a hard shove the machine is meant to slide, not tip.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "-z"
+    },
+    {
+     "add": "legs",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Press the bearings in the tower",
+   "note": "One big bearing from above, one from below, right up to the step.\nPress on the outer ring only.",
+   "moves": [
+    {
+     "on": "tower",
+     "up": "+z"
+    },
+    {
+     "add": "top_bearing",
+     "on": "tower",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "low_bearing",
+     "on": "tower",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Drop in the main shaft",
+   "note": "From above, down through both bearings.\nPush the collar on from below, right up to the bearing, and tighten it through the side window.\nThe shaft should spin freely with no up-and-down play.",
+   "moves": [
+    {
+     "add": "shaft",
+     "on": "tower",
+     "from": "+z"
+    },
+    {
+     "add": "collar",
+     "on": "shaft",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Hang the motor under the tower",
+   "note": "Six M3 × 6 screws hold the motor to its plate.\nSlide its shaft into the main shaft, then three M3 × 10 screws up into the tower.\nTighten the grub screw onto the flat, through the window.",
+   "moves": [
+    {
+     "add": "motor",
+     "on": "motor_plate",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "motor_plate",
+     "on": "tower",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Drop the tower through the deck",
+   "note": "Motor first, down the middle hole.\nFour M3 × 12 bolts and nuts.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "tower",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the speed control and stop button",
+   "note": "Both hang under the front edge and are held by their own nuts.\nPush the tempo knob on with a dab of glue on the shaft.",
+   "moves": [
+    {
+     "add": "speed_box",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "stop",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "tempo",
+     "on": "deck",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Wire it up",
+   "note": "Power supply unplugged until the first run.\nSupply plus: fuse, then stop button (its normally closed pair), then speed control. Supply minus: straight to the speed control.\nSpeed control out: to the motor, with enough wire to run under the horn.\nThe horn goes on later: clip every wire flat under it then.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "2 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      [
+       "speed_box",
+       "-10 mm",
+       "13 mm",
+       "-17 mm"
+      ],
+      [
+       "speed_box",
+       "0 mm",
+       "13 mm",
+       "-17 mm"
+      ]
+     ],
+     "to": [
+      [
+       "motor",
+       "-14 mm",
+       "0 mm",
+       "-57 mm"
+      ],
+      [
+       "motor",
+       "0 mm",
+       "0 mm",
+       "-57 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": "2 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "stop",
+      "-4 mm",
+      0,
+      "-40 mm"
+     ],
+     "to": [
+      "speed_box",
+      "29 mm",
+      "-6 mm",
+      "-20 mm"
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": "2 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "stop",
+      "4 mm",
+      0,
+      "-40 mm"
+     ],
+     "to": [
+      "150 mm",
+      "-330 mm",
+      "4 mm"
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "2 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "speed_box",
+      "29 mm",
+      "4 mm",
+      "-20 mm"
+     ],
+     "to": [
+      "145 mm",
+      "-330 mm",
+      "4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stand a post in each saucer",
+   "note": "M8 screw up from below, its head in the pocket.\nSlide the short spacer over it.",
+   "moves": [
+    {
+     "add": "kick_post",
+     "on": "kick_pod",
+     "from": "-z"
+    },
+    {
+     "add": "snare_post",
+     "on": "snare_pod",
+     "from": "-z"
+    },
+    {
+     "add": "hat_post",
+     "on": "hat_pod",
+     "from": "-z"
+    },
+    {
+     "add": "hang_post",
+     "on": "hang_pod",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the saucers to the deck",
+   "note": "Glue an M6 nut in each clamp knob first.\nEach saucer has a guide bolt near the middle, with a washer and lock nut below, and a clamp bolt that comes up from below into its knob.\nLeave the guide bolts just loose, so the saucers slide. The one beside the big hole stays put, so tighten both of its bolts.",
+   "moves": [
+    {
+     "add": "kick_pod",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "kick_guide",
+     "on": "kick_pod",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "kick_bolt",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "kick_knob",
+     "on": "kick_pod",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "snare_pod",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "snare_guide",
+     "on": "snare_pod",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "snare_bolt",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "snare_knob",
+     "on": "snare_pod",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "hat_pod",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "hat_guide",
+     "on": "hat_pod",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hat_bolt",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "hat_knob",
+     "on": "hat_pod",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "hang_pod",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "hang_guide",
+     "on": "hang_pod",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hang_bolt",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "hang_knob",
+     "on": "hang_pod",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Press two bearings in each gear",
+   "note": "Stack them flush with the gear's underside.\nIf one is loose, a tiny drop of retaining glue on its outer ring holds it.",
+   "moves": [
+    {
+     "add": "kick_race_two",
+     "on": "kick_gear",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "kick_race",
+     "on": "kick_gear",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "snare_race_two",
+     "on": "snare_gear",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "snare_race",
+     "on": "snare_gear",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "hat_race_two",
+     "on": "hat_gear",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "hat_race",
+     "on": "hat_gear",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "hang_race_two",
+     "on": "hang_gear",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "hang_race",
+     "on": "hang_gear",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Screw a ramp cam onto each gear",
+   "note": "Two M3 × 16 screws up from below, through any two of the gear's eight holes that fit. You set the timing later.\nThe cam with two ramps is for the steel drum's gear.",
+   "moves": [
+    {
+     "add": "kick_cam",
+     "on": "kick_gear",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "snare_cam",
+     "on": "snare_gear",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hat_cam",
+     "on": "hat_gear",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hang_cam",
+     "on": "hang_gear",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Put the drag wheel together",
+   "note": "Press a bearing in from below and one from above, with a spacer tube between them.\nThree M3 × 16 countersunk screws up through the wheel.",
+   "moves": [
+    {
+     "on": "fly_pinion",
+     "up": "-z"
+    },
+    {
+     "add": "fly_bearing_top",
+     "on": "fly_pinion",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "fly_bearing_low",
+     "on": "fly_pinion",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "flywheel",
+     "on": "fly_pinion",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the drag wheel to the deck",
+   "note": "M8 bolt up from below, spacer, wheel, washer, lock nut.\nThe bolt stays still and the wheel spins on it.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "fly_post",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "fly_pinion",
+     "on": "fly_post",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Lower the deck onto the horn",
+   "note": "Two people: one watches the motor go down the horn's hollow middle.\nThe chimney comes up through the big hole without touching it.\nFive M5 × 16 screws into the columns. Slide the saucers aside to reach them.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "horn_top_left_front",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the drum bowl to the sun gear",
+   "note": "Four M4 × 16 bolts up through the gear, nuts inside the bowl.",
+   "moves": [
+    {
+     "add": "bowl",
+     "on": "sun",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Lower the sun gear into place",
+   "note": "Wide felt ring on the steel flange first, then the gear, with its teeth in the drag wheel's.\nSmall felt ring next, then the slip clutch nut.\nTighten only until the shaft carries the gear round. It is meant to slip when you hold the gear by hand.",
+   "moves": [
+    {
+     "add": "low_felt",
+     "on": "shaft",
+     "from": "+z"
+    },
+    {
+     "add": "sun",
+     "on": "shaft",
+     "from": "+z"
+    },
+    {
+     "add": "top_felt",
+     "on": "sun",
+     "from": "+z"
+    },
+    {
+     "add": "clutch_nut",
+     "on": "shaft",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Drop the gears on their posts",
+   "note": "From above, each beside the sun gear. Wiggle it until the teeth mesh.\nThe wide gear goes on the snare's saucer. Each should spin freely.\nThis is also how you swap one later for a new rhythm.",
+   "moves": [
+    {
+     "add": "kick_gear",
+     "on": "kick_post",
+     "from": "+z"
+    },
+    {
+     "add": "snare_gear",
+     "on": "snare_post",
+     "from": "+z"
+    },
+    {
+     "add": "hat_gear",
+     "on": "hat_post",
+     "from": "+z"
+    },
+    {
+     "add": "hang_gear",
+     "on": "hang_post",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the tongue disc",
+   "note": "Six M3 × 10 screws, tight: the middle must hold still so the tongues ring.\nStick the dome over them with double-sided tape.",
+   "moves": [
+    {
+     "add": "tongues",
+     "on": "bowl",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "dome",
+     "on": "tongues",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put the snare drum together",
+   "note": "Glue the lower film under the ledge inside, then tape the wires' clips under it.\nLay the upper film on and push the hoop over it.\nTighten its six M3 × 12 screws a little at a time, across and across, until it is tight.",
+   "moves": [
+    {
+     "add": "low_head",
+     "on": "shell",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "wires",
+     "on": "shell",
+     "from": "-z"
+    },
+    {
+     "add": "head",
+     "on": "shell",
+     "from": "+z"
+    },
+    {
+     "add": "hoop",
+     "on": "shell",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Screw the snare to its saucer",
+   "note": "Three M3 × 16 countersunk screws up from below.\nSwing the saucer to the deck's edge to reach them, or take it off for a moment.",
+   "moves": [
+    {
+     "add": "shell",
+     "on": "snare_pod",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stand the hats on their saucer",
+   "note": "Tap the hole M6 and screw the stand in, dead upright.\nLower hat upside down, felt washer, upper hat, nut.\nLeave them loose enough to hiss.",
+   "moves": [
+    {
+     "add": "hat_stand",
+     "on": "hat_pod",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "hat_low",
+     "on": "hat_stand",
+     "from": "+z"
+    },
+    {
+     "add": "hat_top",
+     "on": "hat_stand",
+     "from": "+z"
+    },
+    {
+     "add": "hat_nut",
+     "on": "hat_stand",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Build the four hammers",
+   "note": "Slide a roller between the two ears and push a 3 mm pin through.\nPinch a mallet in each of the three small hammers with an M3 grub screw. The longest is for the snare, the shortest for the hats.\nGlue the foam pad flat under the kick hammer's paddle.",
+   "moves": [
+    {
+     "add": "kick_roller",
+     "on": "kick_hammer",
+     "from": "-z"
+    },
+    {
+     "add": "kick_axle",
+     "on": "kick_hammer",
+     "from": [
+      0.9876,
+      0.1564,
+      0.0145
+     ]
+    },
+    {
+     "add": "kick_pad",
+     "on": "kick_hammer",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "snare_roller",
+     "on": "snare_hammer",
+     "from": "-z"
+    },
+    {
+     "add": "snare_axle",
+     "on": "snare_hammer",
+     "from": [
+      -0.1551,
+      0.9796,
+      0.128
+     ]
+    },
+    {
+     "add": "snare_mallet",
+     "on": "snare_hammer",
+     "from": [
+      -0.1551,
+      0.9796,
+      0.128
+     ]
+    },
+    {
+     "add": "hat_roller",
+     "on": "hat_hammer",
+     "from": "-z"
+    },
+    {
+     "add": "hat_axle",
+     "on": "hat_hammer",
+     "from": [
+      -0.9772,
+      -0.1548,
+      0.1451
+     ]
+    },
+    {
+     "add": "hat_mallet",
+     "on": "hat_hammer",
+     "from": [
+      -0.9772,
+      -0.1548,
+      0.1451
+     ]
+    },
+    {
+     "add": "hang_roller",
+     "on": "hang_hammer",
+     "from": "-z"
+    },
+    {
+     "add": "hang_axle",
+     "on": "hang_hammer",
+     "from": [
+      0.587,
+      0.808,
+      0.051
+     ]
+    },
+    {
+     "add": "hang_mallet",
+     "on": "hang_hammer",
+     "from": [
+      0.587,
+      0.808,
+      0.051
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hinge each hammer in its yoke",
+   "note": "4 mm pin through both. The hammer must fall by its own weight.\nPut a drop of glue where the pin enters the yoke, and none near the hammer.",
+   "moves": [
+    {
+     "add": "kick_hammer",
+     "on": "kick_yoke",
+     "from": [
+      0.988,
+      0.156,
+      0
+     ]
+    },
+    {
+     "add": "kick_hinge",
+     "on": "kick_yoke",
+     "from": [
+      -0.156,
+      0.988,
+      0
+     ]
+    },
+    {
+     "add": "snare_hammer",
+     "on": "snare_yoke",
+     "from": [
+      -0.156,
+      0.988,
+      0
+     ]
+    },
+    {
+     "add": "snare_hinge",
+     "on": "snare_yoke",
+     "from": [
+      -0.988,
+      -0.156,
+      0
+     ]
+    },
+    {
+     "add": "hat_hammer",
+     "on": "hat_yoke",
+     "from": [
+      -0.988,
+      -0.156,
+      0
+     ]
+    },
+    {
+     "add": "hat_hinge",
+     "on": "hat_yoke",
+     "from": [
+      0.156,
+      -0.988,
+      0
+     ]
+    },
+    {
+     "add": "hang_hammer",
+     "on": "hang_yoke",
+     "from": [
+      0.588,
+      0.809,
+      0
+     ]
+    },
+    {
+     "add": "hang_hinge",
+     "on": "hang_yoke",
+     "from": [
+      -0.809,
+      0.588,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the springs and volume screws",
+   "note": "Tap the hole on top of each yoke M5.\nPut a spring in the hammer's hollow, a cap on the spring, and turn the screw down until it touches.\nPark a mute pin in the side hole.",
+   "moves": [
+    {
+     "add": "kick_spring",
+     "on": "kick_hammer",
+     "from": "+z"
+    },
+    {
+     "add": "kick_cap",
+     "on": "kick_spring",
+     "from": "+z"
+    },
+    {
+     "add": "kick_volume",
+     "on": "kick_yoke",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "kick_mute",
+     "on": "kick_yoke",
+     "from": [
+      0.156,
+      -0.988,
+      0
+     ]
+    },
+    {
+     "add": "snare_spring",
+     "on": "snare_hammer",
+     "from": "+z"
+    },
+    {
+     "add": "snare_cap",
+     "on": "snare_spring",
+     "from": "+z"
+    },
+    {
+     "add": "snare_volume",
+     "on": "snare_yoke",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "snare_mute",
+     "on": "snare_yoke",
+     "from": [
+      0.988,
+      0.156,
+      0
+     ]
+    },
+    {
+     "add": "hat_spring",
+     "on": "hat_hammer",
+     "from": "+z"
+    },
+    {
+     "add": "hat_cap",
+     "on": "hat_spring",
+     "from": "+z"
+    },
+    {
+     "add": "hat_volume",
+     "on": "hat_yoke",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "hat_mute",
+     "on": "hat_yoke",
+     "from": [
+      -0.156,
+      0.988,
+      0
+     ]
+    },
+    {
+     "add": "hang_spring",
+     "on": "hang_hammer",
+     "from": "+z"
+    },
+    {
+     "add": "hang_cap",
+     "on": "hang_spring",
+     "from": "+z"
+    },
+    {
+     "add": "hang_volume",
+     "on": "hang_yoke",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "hang_mute",
+     "on": "hang_yoke",
+     "from": [
+      0.809,
+      -0.588,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide the yokes onto the posts",
+   "note": "Long spacer first, then the yoke, then an M8 dome nut, tight.\nThe steel drum's yoke points inward. The other three point sideways, over their drums.",
+   "moves": [
+    {
+     "add": "kick_yoke",
+     "on": "kick_post",
+     "from": "+z"
+    },
+    {
+     "add": "snare_yoke",
+     "on": "snare_post",
+     "from": "+z"
+    },
+    {
+     "add": "hat_yoke",
+     "on": "hat_post",
+     "from": "+z"
+    },
+    {
+     "add": "hang_yoke",
+     "on": "hang_post",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Time each drum",
+   "note": "Turn the sun gear by hand, counterclockwise from above, until its arrow points along the kick's saucer.\nMove that cam to other holes until its hammer has just dropped. The snare and the steel drum: the same, each at its own saucer.\nThe hats: go two rim notches past their saucer first, so they fall between the beats.\nThen the arrow plays each drum as it passes.",
+   "show": [
+    "sun"
+   ]
+  },
+  {
+   "title": "Turn it by hand, then power it",
+   "note": "Push all four mute pins in under raised hammers, and turn the sun gear one full turn: nothing may catch.\nPlug in at the lowest speed. The sun gear must turn counterclockwise. If not, unplug it and swap the motor's two wires.\nPress stop: it should halt. Hold the gear by its rim: it should slip. Then pull the pins one at a time.",
+   "show": [
+    "deck"
+   ]
+  },
+  {
+   "title": "Tune the tongues",
+   "note": "Unplug it. Tap each tongue with a mallet and read a tuner app.\nFile a tongue's tip to raise its note. Stick a small magnet under the tip to lower it.\nGo slowly: filed steel doesn't grow back.",
+   "show": [
+    "tongues"
+   ]
+  }
+ ],
+ "bought": {}
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Steel tongue disc" {
+  material "1018 steel"
+  color "#a9b4bd"
+  made by laser then grind then coat
+  or made by waterjet, material "304 stainless"
+  param thick = 1.5 mm in 1..2 mm "Steel thickness"
+  param gap = 1.4 mm in 1..2 mm "Slot width"
+  // Longer tongues ring lower: A, G, C, A, D, C, E, D in a minor pentatonic.
+  let long = [52.7 mm, 39.5 mm, 48.4 mm, 37.3 mm, 45.7 mm, 34.2 mm, 43.1 mm, 32.3 mm]
+  let petal = formula(len, g, is: polygon([[65 mm - len, -(5.4 mm + g)], [77 mm + g, -(11 mm + g)], [77 mm + g, 11 mm + g], [65 mm - len, 5.4 mm + g]], corner: [0, 9 mm, 9 mm, 0]))
+  let notch = formula(len, is: petal(len, gap) - petal(len, 0 mm) - rect(80 mm, 60 mm, center: [37 mm - len, 0]))
+  sketch plan on xy {
+    disc = circle(d: 166 mm)
+    cuts = turn(notch(long[0]), 0 deg) + turn(notch(long[1]), 45 deg) + turn(notch(long[2]), 90 deg) + turn(notch(long[3]), 135 deg) + turn(notch(long[4]), 180 deg) + turn(notch(long[5]), 225 deg) + turn(notch(long[6]), 270 deg) + turn(notch(long[7]), 315 deg)
+    outline = disc - cuts
+  }
+  sheet = extrude(plan, thick)
+  screws = hole(sheet.top, at: ring(center: [0, 0], d: 39.8 mm, count: 6, start: 7.5 deg), d: 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_mid = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

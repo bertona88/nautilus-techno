@@ -1,0 +1,19 @@
+partdown 3
+part "Gearmotor" {
+  bought
+  designation "37 mm metal gearmotor, 12 V, about 40 rpm, 6 mm D shaft (JGB37-520 size)"
+  material "1018 steel"
+  mass 210 g
+  color "#9aa0a6"
+  // rough: outline from typical listings of this motor size; measure yours before drilling.
+  sketch box_plan on xy(-26 mm) { outline = circle(d: 37 mm, center: [-7 mm, 0]) }
+  gearbox = extrude(box_plan, 26 mm)
+  sketch can_plan on xy(-57 mm) { can = circle(d: 34 mm, center: [-7 mm, 0]) }
+  can = extrude(can_plan, 32 mm)
+  sketch boss_plan on gearbox.top { boss = circle(d: 12 mm) }
+  boss = extrude(boss_plan, 3 mm)
+  sketch shaft_plan on gearbox.top { shaft = circle(d: 5.9 mm) }
+  shaft = extrude(shaft_plan, 17 mm)
+  color can "#6d747b"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

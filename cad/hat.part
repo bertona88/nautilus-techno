@@ -1,0 +1,12 @@
+partdown 3
+part "Brass hat" {
+  material "360 brass"
+  color "#d0a63f"
+  made by laser then spin
+  or made by laser then "hammering"
+  // Two of these face each other and hiss when they are struck.
+  sketch half on xz { profile = polygon([[3.3 mm, 10 mm], [6 mm, 9.6 mm], [10 mm, 7.6 mm], [12 mm, 5.6 mm], [40 mm, 0], [40 mm, 0.8 mm], [12.4 mm, 6.5 mm], [10.4 mm, 8.4 mm], [6.2 mm, 10.5 mm], [3.3 mm, 10.8 mm]]) }
+  cymbal = revolve(half, axis: y)
+  frame edge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame edge_down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

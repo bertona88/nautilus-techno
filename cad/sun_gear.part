@@ -1,0 +1,28 @@
+partdown 3
+part "Sun gear" {
+  material "PETG"
+  color "#efe4cf"
+  made by print(walls: 6, infill: 100)
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+  param teeth: count = 96 in 96..96 "Teeth"
+  param pitch_module = 2 mm in 2..2 mm "Module"
+  param face = 12 mm in 10..14 mm "Tooth width"
+
+  // One turn is one bar. 96 divides by 2, 3, 4, 6 and 8, so many rhythms fit.
+  sketch rim_plan on xy { outline = gear(teeth, module: pitch_module, backlash: 0.25 mm) - circle(r: 85.5 mm) }
+  rim = extrude(rim_plan, face)
+  sketch web_plan on xy(-2 mm) { outline = circle(r: 89 mm) - circle(d: 21 mm) }
+  web = extrude(web_plan, 6 mm)
+  // Windows show the works below and save plastic.
+  sketch windows_plan on web.bottom { window = slot(from: [73 mm, -15 mm], to: [73 mm, 15 mm], width: 14 mm)
+    windows = spin(window, count: 8) }
+  windows = cut(windows_plan)
+  drum_screws = hole(web.bottom, at: ring(center: [0, 0], d: 104 mm, count: 4, start: 45 deg), d: 4.4 mm)
+  // The arrow marks the first beat: the kick and the snare count from it as it passes their pods.
+  sketch arrow_plan on rim.top { arrow = turn(polygon([[92 mm, 0], [87 mm, 2.8 mm], [87 mm, -2.8 mm]]), 279 deg) }
+  arrow = cut(arrow_plan, depth: 1 mm)
+  frame seat = place(origin: [0, 0, -18 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drum_seat = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [cos(9 deg), sin(9 deg), 0])
+  frame web_top = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

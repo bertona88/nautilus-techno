@@ -1,0 +1,13 @@
+partdown 3
+part "Felt ring" {
+  bought
+  designation "Wool felt ring {outer:mm} x {inner:mm} x {thick:mm}"
+  material "Wool felt" (density: 300 kg/m3)
+  color "#8d3b2f"
+  param outer = 34 mm in 20..90 mm "Outside"
+  param inner = 13 mm in 6..40 mm "Hole"
+  param thick = 1.5 mm in 1..12 mm "Thickness"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: inner) }
+  ring = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

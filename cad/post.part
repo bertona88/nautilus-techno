@@ -1,0 +1,18 @@
+partdown 3
+part "Gear post" {
+  bought
+  designation "M8 x 80 low-head socket screw with washers, 8 mm bore spacer tubes and dome nut"
+  material "304 stainless"
+  color "#c3c8cd"
+  // Fixed steel post: the gear spins round it on two skate bearings.
+  sketch half on xz { profile = polygon([[0, 0.3 mm], [6.5 mm, 0.3 mm], [6.5 mm, 5.3 mm], [3.95 mm, 5.3 mm], [3.95 mm, 10 mm], [6 mm, 10 mm], [6 mm, 18 mm], [3.95 mm, 18 mm], [3.95 mm, 32 mm], [6 mm, 32 mm], [6 mm, 43 mm], [3.95 mm, 43 mm], [3.95 mm, 80 mm], [0, 80 mm]]) }
+  rod = revolve(half, axis: y)
+  sketch nut_plan on xy(76 mm) { outline = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 6.5 mm)
+  sketch cap_half on xz { half_dome = path([0, 82 mm], line([6.3 mm, 82 mm]), arc([0, 88 mm], radius: 6.4 mm, way: ccw)) }
+  cap = revolve(cap_half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame race = place(origin: [0 mm, 0 mm, 18 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame seat_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Tempo knob" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then drill
+  or made by print(walls: 4, infill: 60), material "PLA"
+  // One big hand control for the beat.
+  sketch plan on xy(1 mm) { outline = circle(d: 36 mm) - spin(circle(d: 3 mm, center: [18.7 mm, 0]), count: 30) }
+  knob = extrude(plan, 20 mm)
+  sketch mark_plan on knob.top { mark = slot(from: [0, 7 mm], to: [0, 14 mm], width: 2 mm) }
+  mark = cut(mark_plan, depth: 1 mm)
+  shaft_hole = hole(knob.bottom, at: [0, 0], d: 6.1 mm, depth: 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

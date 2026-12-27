@@ -1,0 +1,10 @@
+partdown 3
+part "Guide bolt" {
+  bought
+  designation "ISO 10642 M6 x 20 with washer and thin lock nut"
+  material "304 stainless"
+  color "#aeb4ba"
+  sketch half on xz { profile = polygon([[0, 0], [6 mm, 0], [3 mm, -3 mm], [3 mm, -14.2 mm], [7 mm, -14.2 mm], [7 mm, -15.4 mm], [5.2 mm, -15.4 mm], [5.2 mm, -20 mm], [0, -20 mm]]) }
+  bolt = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

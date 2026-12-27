@@ -1,0 +1,11 @@
+partdown 3
+part "Slip clutch nut" {
+  material "360 brass"
+  color "#c9a24a"
+  made by turn then drill then thread
+  // Turning it squeezes the felt: it sets how hard the drive can push before it slips.
+  sketch plan on xy { outline = circle(d: 30 mm) - spin(circle(d: 4 mm, center: [15.8 mm, 0]), count: 12) }
+  nut = extrude(plan, 8 mm)
+  bore = hole(nut.top, at: [0, 0], thread: "M12x1.5")
+  frame seat = place(origin: [0, 0, -25.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
