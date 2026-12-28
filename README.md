@@ -6,7 +6,7 @@ There are no speakers, samples or sequencer. The gears are the pattern.
 
 ![The whole machine](docs/hero.jpg)
 
-> **Status: designed, not built.** Everything here comes from a CAD model, with estimates and simulations. Nobody has built one or heard one yet. The video is a CAD animation with simulated sound. If you build it, please open an issue and say what happened.
+> **Status: designed, not built.** Everything here comes from a CAD model, with estimates and simulations. Nobody has built one or heard one yet. The video is a CAD render and its soundtrack is composed, not recorded. If you build it, please open an issue and say what happened.
 
 [Launch video](docs/launch.mp4) · [Build guide](BUILD.md)
 
@@ -43,7 +43,7 @@ A ramp cam on each pod gear lifts a sprung hammer and lets it drop.
 | Printed parts | all fit a 256 mm bed, about 2.3 kg of PETG plus supports |
 | Drive | 12 V geared motor, about 40 rpm |
 
-Known gaps: loudness and gear noise are unknown, the horn's glue joints must be airtight, and wear, vibration, screws and glue have not been tested. The motor and speed control are drawn from typical sizes, so measure yours before you order the metal plates.
+Known gaps: loudness and gear noise are unknown. A rough model of the horn puts its 57 Hz note below its higher notes, and the paddle lifts off after about 50 ms, so the real kick may be less bassy than in the video. The tongues will probably start about 9% flat before you file them to pitch. Also, the horn's glue joints must be airtight, and wear, vibration, screws and glue have not been tested. The motor and speed control are drawn from typical sizes, so measure yours before you order the metal plates.
 
 ## What's in here
 
