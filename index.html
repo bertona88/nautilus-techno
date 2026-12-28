@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="docs/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nautilus Techno: a techno machine made of gears</title>
+<meta name="description" content="One motor turns a gear, and the gear plays real drums. Play the open-source machine in your browser, then print one.">
+<meta name="theme-color" content="#F0B429">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bertona88.github.io/nautilus-techno/">
+<meta property="og:title" content="Nautilus Techno: a techno machine made of gears">
+<meta property="og:description" content="One motor turns a gear, and the gear plays real drums. Play it in your browser, then print one.">
+<meta property="og:image" content="https://bertona88.github.io/nautilus-techno/docs/site/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%2312312F' stroke-width='5' stroke-dasharray='4.9 4.9'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%2312312F'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F0B429'/%3E%3C/svg%3E">
+<link rel="preload" href="site/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="hero">
+  <canvas id="stage" role="img" aria-label="3D model of the machine: a big gear in the middle with a kick, a snare, hats and a steel tongue drum around it, on a coiled orange horn"></canvas>
+  <div class="intro">
+    <h1><span>Nautilus</span> <span>Techno</span></h1>
+    <p>One motor turns one big gear. The gear swings real hammers at real drums, and out comes techno.</p>
+    <div class="go">
+      <button id="play" class="main">Play</button>
+      <button id="open" aria-pressed="false">Open it up</button>
+    </div>
+    <noscript><p>Turn on JavaScript to play the machine here.</p></noscript>
+    <p class="fail">The 3D machine couldn't load in this browser. The film further down shows it playing.</p>
+  </div>
+  <section class="desk" aria-label="Controls">
+    <div class="beat">
+      <button id="b-kick" aria-pressed="true">Kick</button><div class="row" id="r-kick"><span class="ph"></span></div>
+      <button id="b-snare" aria-pressed="true">Snare</button><div class="row" id="r-snare"><span class="ph"></span></div>
+      <button id="b-hat" aria-pressed="true">Hats</button><div class="row" id="r-hat"><span class="ph"></span></div>
+      <button id="b-hang" aria-pressed="true">Tongues</button><div class="row" id="r-hang"><span class="ph"></span></div>
+    </div>
+    <div class="move">
+      <label for="m-snare">Slide snare</label><input type="range" id="m-snare" min="-22" max="6" step="0.5" value="0"><output id="o-snare">on the grid</output>
+      <label for="m-hat">Slide hats</label><input type="range" id="m-hat" min="-20" max="5" step="0.5" value="0"><output id="o-hat">on the grid</output>
+      <label for="m-hang">Slide tongues</label><input type="range" id="m-hang" min="-19" max="14" step="0.5" value="0"><output id="o-hang">on the grid</output>
+      <label for="tempo">Tempo</label><input type="range" id="tempo" min="60" max="160" step="1" value="126"><output id="o-tempo">126 BPM</output>
+    </div>
+    <p class="hint">Drag a drum around the gear to move its beat. Tap a name to mute it.</p>
+  </section>
+</header>
+
+<main>
+<section class="idea">
+  <h2>Where a drum sits is when it plays</h2>
+  <div class="two">
+    <p>The big gear turns once per bar, like the hand of a clock. A drum's place around it is its place in the bar. Slide the snare a sixteenth of the way round and it lands a sixteenth note earlier.</p>
+    <p>How often a drum plays comes from counting teeth. The big gear has 96. Divide by the teeth on the drum's own gear and you have its hits per bar.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Drum</th><th scope="col">Teeth</th><th scope="col">Hits per bar</th><th scope="col">What gets hit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Kick</th><td>24</td><td>96 ÷ 24 = 4</td><td>The mouth of the nautilus, by a foam paddle</td></tr>
+      <tr><th scope="row">Snare</th><td>48</td><td>96 ÷ 48 = 2</td><td>A film drumhead with steel wires under it</td></tr>
+      <tr><th scope="row">Hats</th><td>24</td><td>96 ÷ 24 = 4</td><td>Two brass discs</td></tr>
+      <tr><th scope="row">Tongues</th><td>24</td><td>96 ÷ 24 × 2 ramps = 8</td><td>Eight steel tongues that turn with the gear</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="horn">
+  <img src="site/nautilus.jpg" width="1080" height="760" loading="lazy" alt="The bottom half of the horn: an orange tube coiled flat like a nautilus shell, opening into a bell">
+  <div>
+    <h2>The bass is a nautilus</h2>
+    <p>Low notes need a long tube. This one is 2 metres long and coiled flat, and it doubles as the base of the machine. The kick's paddle slaps one end, and the sound rolls out of the bell.</p>
+    <p>A straight pipe this long would hum at about 42 Hz. The flare lifts it to about 57 Hz on paper, a low A sharp.</p>
+  </div>
+</section>
+
+<section class="film">
+  <h2>See it move</h2>
+  <video controls playsinline preload="none" poster="site/film.jpg" width="1080" height="1080"><source src="site/film.mp4" type="video/mp4"></video>
+  <p>A 35-second CAD render. The soundtrack was made to match, not recorded.</p>
+</section>
+
+<section class="make">
+  <h2>Nobody has built one yet</h2>
+  <p class="lead">So far it exists as a CAD model and a stack of calculations. Every file you need to build the first one is free to download.</p>
+  <ul class="files">
+    <li><a href="https://github.com/bertona88/nautilus-techno/blob/main/BUILD.md">Build guide</a><span>Shopping list, printing, 29 assembly steps and first run</span></li>
+    <li><a href="https://github.com/bertona88/nautilus-techno/tree/main/print">Print files</a><span>Plates laid out for a 256 mm bed, and an STL of every part</span></li>
+    <li><a href="https://github.com/bertona88/nautilus-techno/tree/main/laser">Laser files</a><span>DXF and SVG for the steel and aluminium sheets</span></li>
+    <li><a href="https://github.com/bertona88/nautilus-techno/tree/main/machine">Turned parts</a><span>STEP files to send to a shop</span></li>
+    <li><a href="https://github.com/bertona88/nautilus-techno/tree/main/cad">Full CAD</a><span>The whole machine as STEP, and its editable source</span></li>
+  </ul>
+  <p><a class="main" href="https://github.com/bertona88/nautilus-techno/archive/refs/heads/main.zip">Download everything</a></p>
+  <dl>
+    <div><dt>Size</dt><dd>48 × 44 × 22 cm</dd></div>
+    <div><dt>Weight</dt><dd>about 9 kg</dd></div>
+    <div><dt>Filament</dt><dd>about 2.3 kg of PETG, plus supports</dd></div>
+    <div><dt>Drive</dt><dd>12 V geared motor</dd></div>
+  </dl>
+  <div class="two">
+    <div><h3>Start with the horn</h3><p>Print the horn and the kick's foam paddle first, and slap the horn's mouth by hand. If that sounds good, the rest is worth building.</p></div>
+    <div><h3>What we don't know</h3><p>How loud it is, and how much the gears chatter. The real kick may have less bass than the one on this page, and the tongues will probably need filing to reach their notes.</p></div>
+    <div><h3>Before you run one</h3><p>Have someone qualified check the design. The gears are open, so keep fingers, hair and sleeves away, and use a sealed 12 V supply with the fuse in the guide.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Designed by <a href="https://github.com/bertona88">Andrea Bertoncini</a> with Claude. Graham Dunning's Mechanical Techno and Axel Bluhme's mechanical drum machine came first, and both are worth watching.</p>
+  <p><a href="https://github.com/bertona88/nautilus-techno">Source on GitHub</a>. Open hardware under <a href="https://github.com/bertona88/nautilus-techno/blob/main/LICENSE">CERN-OHL-S 2.0</a>. <a href="site/THIRD_PARTY_LICENSES.txt">Fonts and libraries</a>.</p>
+</footer>
+<script type="module" src="site/app.js"></script>
+</body>
+</html>
