@@ -19,6 +19,7 @@
 <body>
 <header class="hero">
   <canvas id="stage" role="img" aria-label="3D model of the machine: a big gear in the middle with a kick, a snare, hats and a steel tongue drum around it, on a coiled orange horn"></canvas>
+  <img id="still" src="site/still.jpg" width="1100" height="860" loading="lazy" alt="The machine: a big gear with a kick, a snare, hats and a steel tongue drum around it, on a coiled orange horn">
   <div class="intro">
     <h1><span>Nautilus</span> <span>Techno</span></h1>
     <p>One motor turns one big gear. The gear swings real hammers at real drums, and out comes techno.</p>
@@ -27,7 +28,7 @@
       <button id="open" aria-pressed="false">Open it up</button>
     </div>
     <noscript><p>Turn on JavaScript to play the machine here.</p></noscript>
-    <p class="fail">The 3D machine couldn't load in this browser. The film further down shows it playing.</p>
+    <p class="fail">Your browser can't show the 3D version, so this is a picture. Sound and controls still work.</p>
   </div>
   <section class="desk" aria-label="Controls">
     <div class="beat">
@@ -42,7 +43,7 @@
       <label for="m-hang">Slide tongues</label><input type="range" id="m-hang" min="-19" max="14" step="0.5" value="0"><output id="o-hang">on the grid</output>
       <label for="tempo">Tempo</label><input type="range" id="tempo" min="60" max="160" step="1" value="126"><output id="o-tempo">126 BPM</output>
     </div>
-    <p class="hint">Drag a drum around the gear to move its beat. Tap a name to mute it.</p>
+    <p class="hint"><span class="d3">Drag a drum around the gear to move its beat.</span> Tap a name to mute it.</p>
   </section>
 </header>
 
