@@ -8,7 +8,7 @@ There are no speakers, samples or sequencer. The gears are the pattern.
 
 > **Status: designed, not built.** Everything here comes from a CAD model, with estimates and simulations. Nobody has built one or heard one yet. The video is a CAD render and its soundtrack is composed, not recorded. If you build it, please open an issue and say what happened.
 
-[Launch video](docs/launch.mp4) · [Build guide](BUILD.md)
+**[Play it in your browser](https://bertona88.github.io/nautilus-techno/)** · [Launch video](docs/launch.mp4) · [Build guide](BUILD.md)
 
 ## How it works
 
